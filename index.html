@@ -3,56 +3,313 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AudioVerse support</title>
-<meta name="description" content="AudioVerse support for AudioVerse, by AudioVerseArchives LLC.">
-<style>
-  :root { color-scheme: light dark; --text: #1d1f23; --dim: #5b616b; --line: #d9dce1; --accent: #8a6d3b; --bg: #fbfaf7; }
-  @media (prefers-color-scheme: dark) { :root { --text: #f4f4f2; --dim: #aeb5c0; --line: #2a2f37; --accent: #c9b79c; --bg: #0b0c10; } }
-  html { background: var(--bg); color: var(--text); }
-  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; }
-  main { max-width: 68ch; margin: 0 auto; padding: 48px 22px 64px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 2.6rem; line-height: 1.15; margin: 0 0 6px; }
-  .date { color: var(--dim); font-size: 0.9rem; margin: 0 0 28px; }
-  h2 { font-size: 1.1rem; margin: 34px 0 8px; }
-  p { margin: 0 0 12px; overflow-wrap: anywhere; }
-  .important { border-left: 2px solid var(--accent); padding-left: 16px; margin-left: -18px; }
-  a { color: inherit; text-underline-offset: 2px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; }
-</style>
+<title>AudioVerse: every book, performed</title>
+<meta name="description" content="AudioVerse reads books aloud in the voice you choose, and makes every word of the narration on your iPhone as you listen. Coming soon to the App Store.">
+<meta name="theme-color" content="#0B0C10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AudioVerse: every book, performed">
+<meta property="og:description" content="Audiobooks narrated on your iPhone, in the voice you choose. Coming soon to the App Store.">
+<meta property="og:url" content="https://audioversearchives.com/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/CormorantGaramond-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<main>
-<h1>AudioVerse support</h1>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
 
-<section>
-<h2>About AudioVerse</h2>
-<p>AudioVerse narrates books on your iPhone, in the voice you choose, even with no internet. It is made by AudioVerseArchives LLC.</p>
-</section>
-<section>
-<h2>Get help</h2>
-<p>Email <a href="mailto:info@audioversearchives.com">info@audioversearchives.com</a> and tell us what happened, what you were doing and which iPhone you have. We read every email.</p>
-</section>
-<section>
-<h2>Cancel a subscription</h2>
-<p>Open your iPhone’s Settings, tap your name, then Subscriptions, and choose AudioVerse. In AudioVerse you can also go to Settings, Plan, Manage subscription. Cancel at least 24 hours before the next renewal (or before a free trial ends) and you won’t be charged again. Deleting the app or your AudioVerse account does not cancel a subscription.</p>
-</section>
-<section>
-<h2>Restore a purchase</h2>
-<p>In AudioVerse, go to Settings, Plan, Restore purchases (or Restore purchases on the plans screen), with the same Apple ID you bought with.</p>
-</section>
-<section>
-<h2>Refunds</h2>
-<p>Purchases are made through Apple, which handles refunds. To ask for one, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-</section>
-<section>
-<h2>Delete your account and information</h2>
-<p>In AudioVerse, go to Settings, Delete account. This removes your account and everything kept with it. Without an account, everything stays on your phone, and deleting the app deletes it. The privacy policy explains the details.</p>
-</section>
-<footer>
-<p>AudioVerseArchives LLC, 4601 E Douglas Ave, Suite 150, Wichita, Kansas 67218, United States. <a href="mailto:info@audioversearchives.com">info@audioversearchives.com</a></p>
-<p><a href="privacy">Privacy policy</a> &middot; <a href="terms">Terms of Use</a></p>
-</footer>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="brand" href="./" aria-label="AudioVerse, home">
+      <img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32">
+      <span class="brand__name">AudioVerse</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li class="nav__wide"><a href="#voices">Voices</a></li>
+        <li class="nav__wide"><a href="#books">Books</a></li>
+        <li class="nav__wide"><a href="#plans">Plans</a></li>
+        <li><a href="support">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Audiobooks, narrated on your iPhone</p>
+        <h1 id="hero-title" class="display" data-light>Every book, performed.</h1>
+        <p class="hero__sub">Every word, made on your phone.</p>
+        <p class="lead">AudioVerse reads books aloud in the voice you choose, and makes the narration right on your iPhone as you listen. The classics, the ebooks you already own, even the story nobody ever recorded.</p>
+        <div class="hero__actions">
+          <button class="button button--primary" type="button" data-hero-play>
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            <span>Hear a sample</span>
+          </button>
+          <p class="status"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Coming soon to the App Store</p>
+        </div>
+      </div>
+
+      <figure class="reader" data-reader aria-label="Read-along sample">
+        <div class="reader__top">
+          <p class="reader__book" data-reader-book>The Wonderful Wizard of Oz</p>
+          <p class="voice-chip"><span class="voice-chip__dot" data-voice="juniper" data-reader-dot aria-hidden="true">J</span><span data-reader-voice>Juniper</span></p>
+        </div>
+        <div class="reader__text" data-reader-text><p class="reader__line">&ldquo;See what you have done!&rdquo; she screamed. &ldquo;In a minute I shall melt away.&rdquo;</p></div>
+        <div class="reader__controls">
+          <button class="play" type="button" data-reader-play aria-label="Play the sample">
+            <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+            <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <div class="reader__track" aria-hidden="true"><span class="reader__fill" data-reader-fill></span></div>
+          <span class="reader__time" data-reader-time>0:05</span>
+        </div>
+        <div class="segmented" role="group" aria-label="Choose a line">
+          <button type="button" class="segmented__item" aria-pressed="true" data-clip="0">A scream</button>
+          <button type="button" class="segmented__item" aria-pressed="false" data-clip="1">A whisper</button>
+          <button type="button" class="segmented__item" aria-pressed="false" data-clip="2">A laugh</button>
+        </div>
+        <figcaption class="reader__note">Real narration from the AudioVerse engine, the same one that runs on your iPhone, with the words lit as the app lights them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-title">
+    <div class="wrap band__inner" data-reveal>
+      <h2 id="band-title" class="statement">The narrator lives on your phone.</h2>
+      <div class="band__body">
+        <p>There is no studio behind AudioVerse and no server reading to you from far away. The narration engine travels inside the app and reads a little ahead of you, page after page.</p>
+        <p class="fact"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg><span>After a one-time download sets it up, it needs no connection at all: on a plane, underground, at the end of a long road.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="film section" aria-labelledby="film-title">
+    <div class="wrap film__grid">
+      <div class="film__copy" data-reveal>
+        <p class="eyebrow">Half a minute inside the app</p>
+        <h2 id="film-title" class="title">Three stories, three voices.</h2>
+        <p>A runway at night, a shout over the rain, a secret whispered behind a door, and a line saved to the Journal. Every screen is the real app, and every voice comes from its own engine.</p>
+      </div>
+      <div class="film__frame" data-reveal>
+        <video class="film__video" data-film preload="none" playsinline poster="media/opening-poster.jpg" width="720" height="1560" aria-label="AudioVerse opening film, with sound">
+          <source src="media/opening.mp4" type="video/mp4">
+          <track kind="captions" src="media/opening.vtt" srclang="en" label="English">
+        </video>
+        <button class="film__play" type="button" data-film-play>
+          <span class="play play--large" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+          <span class="film__label">Play the film, with sound</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="voices section" id="voices" aria-labelledby="voices-title">
+    <div class="wrap voices__grid">
+      <div class="voices__intro" data-reveal>
+        <p class="eyebrow">Voices</p>
+        <h2 id="voices-title" class="title">Ten narrators, and room for yours.</h2>
+        <p>A deep storyteller for long fantasy nights, a crisp British voice for a good mystery, a soft one for drifting off. Tap a name to hear the preview the app plays.</p>
+        <div class="own-voice">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-mic"/></svg>
+          <div>
+            <h3>Make your own voice</h3>
+            <p>Read a short passage aloud and AudioVerse makes a narrator from it, on your phone. Your own voice, or one you have clear permission to use.</p>
+          </div>
+        </div>
+      </div>
+      <ul class="voice-list" data-reveal>
+        <li><button class="voice" type="button" data-sample="rowan" aria-pressed="false"><span class="voice__dot" data-voice="rowan" aria-hidden="true">R</span><span class="voice__text"><span class="voice__name">Rowan</span><span class="voice__desc">Deep, steady storyteller. Built for epic fantasy and history.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Rowan's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="juniper" aria-pressed="false"><span class="voice__dot" data-voice="juniper" aria-hidden="true">J</span><span class="voice__text"><span class="voice__name">Juniper</span><span class="voice__desc">Soft and slow. Bedtime stories and drifting off.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Juniper's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="margaret" aria-pressed="false"><span class="voice__dot" data-voice="margaret" aria-hidden="true">M</span><span class="voice__text"><span class="voice__name">Margaret</span><span class="voice__desc">Crisp, elegant British narration for a good mystery.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Margaret's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="silas" aria-pressed="false"><span class="voice__dot" data-voice="silas" aria-hidden="true">S</span><span class="voice__text"><span class="voice__name">Silas</span><span class="voice__desc">Low, gravelly and a little ominous.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Silas's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="elena" aria-pressed="false"><span class="voice__dot" data-voice="elena" aria-hidden="true">E</span><span class="voice__text"><span class="voice__name">Elena</span><span class="voice__desc">Warm and intimate, with a smile in every line.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Elena's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="theo" aria-pressed="false"><span class="voice__dot" data-voice="theo" aria-hidden="true">T</span><span class="voice__text"><span class="voice__name">Theo</span><span class="voice__desc">Thoughtful young British voice, clear and curious.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Theo's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="kai" aria-pressed="false"><span class="voice__dot" data-voice="kai" aria-hidden="true">K</span><span class="voice__text"><span class="voice__name">Kai</span><span class="voice__desc">Quick, bright and playful. Made for LitRPG runs.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Kai's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="nova" aria-pressed="false"><span class="voice__dot" data-voice="nova" aria-hidden="true">N</span><span class="voice__text"><span class="voice__name">Nova</span><span class="voice__desc">Cool, precise and composed. Great for science fiction.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Nova's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="maya" aria-pressed="false"><span class="voice__dot" data-voice="maya" aria-hidden="true">M</span><span class="voice__text"><span class="voice__name">Maya</span><span class="voice__desc">Conversational, friendly and natural, like a favorite podcast host.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Maya's sample</span></button></li>
+        <li><button class="voice" type="button" data-sample="turbo" aria-pressed="false"><span class="voice__dot" data-voice="turbo" aria-hidden="true">C</span><span class="voice__text"><span class="voice__name">Classic</span><span class="voice__desc">The engine's own built-in voice. The fastest to start.</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Classic's sample</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="books section" id="books" aria-labelledby="books-title">
+    <div class="wrap">
+      <div class="books__grid">
+        <div class="books__copy" data-reveal>
+          <p class="eyebrow">Your books</p>
+          <h2 id="books-title" class="title">Bring the books you already own.</h2>
+          <p>Choose a file on your phone and AudioVerse finds the chapters, sets aside the clutter that was never meant to be read aloud, and starts reading. PDFs keep their pictures.</p>
+          <p class="note">DRM-free files only: a book locked to another store's app can't be opened.</p>
+        </div>
+        <div class="formats" data-reveal>
+          <h3 class="formats__title">Opens</h3>
+          <ul class="formats__list">
+            <li>EPUB</li><li>PDF</li><li>MOBI</li><li>AZW3</li><li>AZW</li><li>PRC</li><li>DOCX</li>
+            <li>ODT</li><li>FB2</li><li>RTF</li><li>TXT</li><li>Markdown</li><li>HTML</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shelf" data-reveal>
+        <div class="shelf__copy">
+          <h3 class="subtitle">And a library to start with.</h3>
+          <p>Classics sit on the shelf the moment you open the app, and Explore holds a catalog of more than 2,300 free books from Project Gutenberg, sorted by genre.</p>
+        </div>
+        <div class="shelf__scroller" tabindex="0" role="region" aria-label="Classics that come with the app">
+          <ul class="shelf__row">
+            <li><img src="media/covers/dracula.jpg" alt="Dracula" width="360" height="360" loading="lazy"></li>
+            <li><img src="media/covers/pride-and-prejudice.jpg" alt="Pride and Prejudice" width="360" height="360" loading="lazy"></li>
+            <li><img src="media/covers/frankenstein.jpg" alt="Frankenstein" width="360" height="360" loading="lazy"></li>
+            <li><img src="media/covers/wizard-of-oz.jpg" alt="The Wonderful Wizard of Oz" width="360" height="360" loading="lazy"></li>
+            <li><img src="media/covers/treasure-island.jpg" alt="Treasure Island" width="360" height="360" loading="lazy"></li>
+            <li><img src="media/covers/jekyll-and-hyde.jpg" alt="The Strange Case of Dr. Jekyll and Mr. Hyde" width="360" height="360" loading="lazy"></li>
+            <li><img src="media/covers/alice-in-wonderland.jpg" alt="Alice's Adventures in Wonderland" width="360" height="360" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside section" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="cue" data-reveal>
+        <div class="cue__copy">
+          <p class="eyebrow">It reads the room</p>
+          <h2 id="inside-title" class="title">When the page says whispered, it whispers.</h2>
+          <p>AudioVerse reads the cues around each line. A shout, a sigh, a laugh, a gasp: what the book describes, the narrator performs.</p>
+        </div>
+        <blockquote class="cue__quote">
+          <p>&ldquo;Jim,&rdquo; he <mark>whispered</mark>, &ldquo;take that, and stand by for trouble.&rdquo;</p>
+          <footer>Treasure Island, read by Rowan</footer>
+        </blockquote>
+      </div>
+
+      <h2 class="title title--quiet" data-reveal>Made for long listening.</h2>
+      <ul class="features" data-reveal>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-book"/></svg><h3>Read along</h3><p>The words light up as they are spoken. Tap one to jump there, or hold to highlight, look it up or copy it.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-notebook"/></svg><h3>Journal</h3><p>Highlights, notes and bookmarks in one place, and a home screen widget that brings back a favorite line now and then.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-pen"/></svg><h3>Write your own</h3><p>Type or paste any text, add a laugh or a sigh where you want one, and hear it read.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-speech"/></svg><h3>Pronounce</h3><p>Teach it how you say a word, and it says it your way from then on.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-search"/></svg><h3>Dictionary</h3><p>Look up a word without leaving the page, even offline.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-moon"/></svg><h3>Sleep timer</h3><p>When the timer ends, the voice fades out gently instead of stopping mid-sentence.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-headphones"/></svg><h3>Lock screen and AirPods</h3><p>Play, pause and skip from the lock screen, Control Center or your AirPods.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-type"/></svg><h3>Reading fonts</h3><p>Six to choose from, including Atkinson Hyperlegible, Lexend and OpenDyslexic.</p></li>
+        <li class="feature"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-thermometer"/></svg><h3>Paced for your phone</h3><p>AudioVerse watches your phone's temperature and paces its own work through a long listen.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="private section" aria-labelledby="private-title">
+    <div class="wrap private__grid">
+      <h2 id="private-title" class="title" data-reveal>Your books stay yours.</h2>
+      <div class="private__body" data-reveal>
+        <ul class="assurances">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Your books, the narration made from them and any voice you make stay on your phone.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>No account needed. Sign in only if you want your journal on every phone you use.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span>No ads. Your information is never sold, and you are never tracked across other apps or websites.</span></li>
+        </ul>
+        <a class="link-arrow" href="privacy">Read the privacy policy<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="plans__head" data-reveal>
+        <p class="eyebrow">Plans</p>
+        <h2 id="plans-title" class="title">Listen free for a week.</h2>
+        <p>Start the yearly plan with seven days on us, then stay the way that suits you.</p>
+      </div>
+      <div class="plans__grid" data-reveal>
+        <article class="plan plan--lead" aria-labelledby="plan-yearly">
+          <p class="plan__badge">7-day free trial</p>
+          <h3 id="plan-yearly" class="plan__name">Yearly</h3>
+          <p class="plan__price"><span class="plan__amount">$29.99</span> a year</p>
+          <ul class="plan__includes">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Every plan opens all of AudioVerse</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>All ten voices, and the voices you make</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Every book you bring in, and the free catalog</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>No ads, ever</span></li>
+          </ul>
+          <p class="plan__detail">About $2.50 a month. Free for the first seven days, then billed once a year.</p>
+        </article>
+        <article class="plan" aria-labelledby="plan-monthly">
+          <h3 id="plan-monthly" class="plan__name">Monthly</h3>
+          <p class="plan__price"><span class="plan__amount">$4.99</span> a month</p>
+          <p class="plan__detail">Billed each month.</p>
+        </article>
+        <article class="plan" aria-labelledby="plan-lifetime">
+          <h3 id="plan-lifetime" class="plan__name">Lifetime</h3>
+          <p class="plan__price"><span class="plan__amount">$49.99</span> once</p>
+          <p class="plan__detail">One payment. Unlimited listening, yours to keep.</p>
+        </article>
+      </div>
+      <p class="note plans__note">Prices in US dollars, paid through your Apple Account. Subscriptions renew until you cancel, which you can do anytime in your iPhone's Settings. The <a href="terms">Terms of Use</a> have the details.</p>
+    </div>
+  </section>
+
+  <section class="soon section" aria-labelledby="soon-title">
+    <div class="wrap soon__inner" data-reveal>
+      <h2 id="soon-title" class="statement">Coming soon to the App Store.</h2>
+      <div class="soon__body">
+        <p>AudioVerse is made for iPhone and needs iOS 17 or later. We'll publish the full list of supported iPhones before launch.</p>
+        <a class="link-arrow" href="mailto:info@audioversearchives.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>info@audioversearchives.com</a>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand" href="./" aria-label="AudioVerse, home">
+        <img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32">
+        <span class="brand__name">AudioVerse</span>
+      </a>
+      <p>Every book, performed.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="support">Support</a></li>
+        <li><a href="privacy">Privacy policy</a></li>
+        <li><a href="terms">Terms of Use</a></li>
+        <li><a href="mailto:info@audioversearchives.com">info@audioversearchives.com</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal">&copy; 2026 AudioVerseArchives LLC. Fonts under the <a href="assets/fonts/OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
 </body>
 </html>
