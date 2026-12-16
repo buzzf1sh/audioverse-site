@@ -1,5 +1,5 @@
 /*
- * audioversearchives.com: the home page's few moving parts.
+ * audiovolta.com: the home page's few moving parts.
  * - The headline lights word by word, once, the way the app's read-along lights a sentence.
  * - The read-along card plays three real lines from the app (app/src/helloClips.ts: the engine's own audio and word
  *   timings) and lights each word as it is spoken.
@@ -24,21 +24,25 @@
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
 
-  /* Headline: wrap each word, then light them in turn. */
+  /* Headline: wrap each word, then light them in turn. Words the page sets in <em> (the brass italic) stay in it. */
   var display = document.querySelector('.display[data-light]');
   if (display) {
     var full = display.textContent.trim();
-    var words = full.split(/\s+/);
+    var words = [];
+    Array.prototype.forEach.call(display.childNodes, function (node) {
+      var italic = node.nodeName === 'EM';
+      node.textContent.split(/\s+/).forEach(function (w) { if (w) words.push({ w: w, italic: italic }); });
+    });
     display.textContent = '';
     var said = document.createElement('span');
     said.className = 'visually-hidden';
     said.textContent = full;
     display.appendChild(said);
-    words.forEach(function (w, i) {
-      var span = document.createElement('span');
+    words.forEach(function (item, i) {
+      var span = document.createElement(item.italic ? 'em' : 'span');
       span.className = 'lw';
       span.setAttribute('aria-hidden', 'true');
-      span.textContent = w;
+      span.textContent = item.w;
       display.appendChild(span);
       if (i < words.length - 1) display.appendChild(document.createTextNode(' '));
     });
@@ -259,6 +263,35 @@
       film.focus({ preventScroll: true });
     });
     film.addEventListener('play', function () { claim(filmPlayer); });
+  }
+
+  /* Hero film: the people shots play silently behind the headline. Upright phones get the upright cut. It never
+     starts with reduced motion, and it pauses whenever the hero is off screen, so it costs nothing while reading. */
+  var heroVideo = document.querySelector('[data-hero-video]');
+  if (heroVideo) {
+    var tall = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+    heroVideo.poster = heroVideo.getAttribute(tall ? 'data-tall-poster' : 'data-wide-poster');
+    if (!reduceMotion) {
+      heroVideo.src = heroVideo.getAttribute(tall ? 'data-tall' : 'data-wide');
+      heroVideo.preload = 'auto';
+      var heroOn = function (on) {
+        if (on) { var p = heroVideo.play(); if (p && p.catch) p.catch(function () {}); } else heroVideo.pause();
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { heroOn(entries[0].isIntersecting); }, { threshold: 0.05 }).observe(heroVideo);
+      } else {
+        heroOn(true);
+      }
+    }
+  }
+
+  /* "Watch the film" brings the explainer into view and starts it with sound, as the film's own button does. */
+  var watch = document.querySelector('[data-watch]');
+  if (watch && filmPlay) {
+    watch.addEventListener('click', function () {
+      film.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      filmPlay.click();
+    });
   }
 
   /* Gentle reveals as sections arrive. */
