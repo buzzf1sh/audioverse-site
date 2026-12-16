@@ -387,6 +387,23 @@ a.button--primary:hover { color: var(--color-on-action); }
 .business__cta .button .icon { fill: none; stroke: currentColor; }
 .business__note { margin-block-start: var(--space-12); }
 
+/* Contact: the address leads; the topics below it open an email with the subject filled in, so the inbox can be
+   sorted. Rows in a line share a height (the list is a stretched grid), and only the name turns brass on hover. */
+.contact__grid { display: grid; gap: var(--space-12); }
+.contact__head { min-inline-size: 0; }
+.contact__head .title { max-inline-size: 14ch; }
+.contact__email { display: inline-flex; align-items: center; gap: var(--space-3); min-block-size: var(--control-h); margin-block-start: var(--space-6); font-family: var(--font-serif); font-weight: 300; font-size: var(--text-xl); text-decoration: none; border-block-end: var(--border-hair) solid var(--color-accent); overflow-wrap: anywhere; }
+.contact__email .icon { color: var(--color-accent); }
+.topics { display: grid; min-inline-size: 0; border-block-start: var(--border-hair) solid var(--color-border); }
+.topics li { display: grid; border-block-end: var(--border-hair) solid var(--color-border); }
+.topic { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: var(--space-4); row-gap: var(--space-1); padding-block: var(--space-5); text-decoration: none; }
+.topic__name { font-weight: 600; transition: color var(--dur-fast) var(--ease-out); }
+.topic__line { grid-column: 1; font-size: var(--text-sm); color: var(--color-text-dim); }
+.topic .icon { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--color-text-muted); transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.topic:hover { color: var(--color-text); }
+.topic:hover .topic__name, .topic:hover .icon { color: var(--color-accent); }
+.topic:hover .icon { transform: translateX(var(--space-1)); }
+
 /* Closing: the mark, one line, the address. The page ends here on purpose. */
 .soon { padding-block: var(--space-section); }
 .soon__inner { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
@@ -435,6 +452,7 @@ a.button--primary:hover { color: var(--color-on-action); }
   .site-footer__grid { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
   .site-footer__legal { grid-column: 1 / -1; }
   .reader { padding: var(--space-8); }
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
 }
 
 @media (min-width: 48rem) {
@@ -458,6 +476,7 @@ a.button--primary:hover { color: var(--color-on-action); }
   .stat--lead { grid-column: 1; grid-row: 1 / span 2; }
   .stat--wide { grid-column: 2 / span 2; }
   .business__more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-16); }
+  .contact__grid { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); column-gap: var(--space-16); align-items: start; }
 }
 
 /* Reduced motion: nothing moves on its own. The hero keeps its still frame (site.js never starts the film). */
