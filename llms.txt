@@ -1,0 +1,27 @@
+# AudioVolta
+
+> AudioVolta reads your ebooks and PDFs aloud in the voice you choose, and makes the narration on your iPhone or iPad, with no connection needed after setup. Coming soon to the App Store. $29.99 a year with a 7-day trial, $4.99 a month, or $49.99 once.
+
+## The app
+
+- [How it works](https://audiovolta.com/how-it-works): What happens between opening an ebook and hearing it: how AudioVolta reads the scene, makes the voice on your iPhone and lights each word as it’s said.
+- [Learn](https://audiovolta.com/learn): Lift a line off the page, copy it, then recite it as the words disappear. How Practice and the Journal in AudioVolta help you remember what you read.
+- [Accessibility](https://audiovolta.com/accessibility): Read-along with every word lit, reading fonts including Atkinson Hyperlegible and OpenDyslexic, larger text and natural audio, for dyslexia, low vision or fatigue.
+- [Speed](https://audiovolta.com/speed): How fast AudioVolta’s 376-million-parameter speech model runs on an RTX 3090, an iPhone 13 and a Galaxy S23, how we measured it, and how it compares.
+- [For business](https://audiovolta.com/business): Have a catalog narrated and mastered at 263 times real time, or build AudioVolta’s on-device narration engine into your own app or device.
+- [Contact](https://audiovolta.com/contact): Write to AudioVolta about publishing, engine licensing, voices, education and accessibility, press, partnerships, or anything else.
+
+## Guides
+
+- [How to listen to an EPUB offline on iPhone](https://audiovolta.com/read-epub-offline-iphone): Check whether your EPUB can be read aloud on iPhone, what to download before a trip and how to tell offline narration from playback of saved audio.
+- [How to listen to a PDF on iPhone or iPad](https://audiovolta.com/listen-to-pdf-iphone): How to have a PDF textbook, paper or report read aloud on iPhone or iPad, why some PDFs read badly, and how to fix columns, scans and page numbers.
+- [DRM-free ebooks, explained](https://audiovolta.com/drm-free-ebooks): What DRM-free means, how to tell whether an ebook is locked, where to find open EPUBs, and which ebook formats can be read aloud on iPhone.
+- [On-device or cloud text to speech: what changes for you](https://audiovolta.com/on-device-text-to-speech): Where the voice is made changes the cost, the privacy and whether it works on a plane. A plain comparison of on-device and cloud text to speech.
+- [How to make a narrator from your own voice](https://audiovolta.com/ai-narrator-your-own-voice): Record a short passage and have books read in your own voice. How to get a clean recording, what the app learns from it, and the rules about consent.
+- [Does reading while listening help?](https://audiovolta.com/reading-while-listening): Following the text while it is read aloud helps a little on average, and more for some readers. What the research says, and when to do it.
+- [Do dyslexia fonts work?](https://audiovolta.com/dyslexia-fonts): Fonts such as OpenDyslexic haven’t been shown to improve reading speed or accuracy. What seems to matter more: spacing, size and hearing the words.
+- [Recitation: say it back to remember it](https://audiovolta.com/recitation-and-retrieval-practice): Why reciting beats rereading, how long to wait between tries, and a five-minute routine for remembering lines, poems and textbook chapters.
+- [Copywork: learning to write by writing it out](https://audiovolta.com/copywork): Copywork means writing out good sentences by hand. How Benjamin Franklin did it, what the research does and doesn’t show, and how to start with one line.
+- [How to annotate a book so it’s useful later](https://audiovolta.com/annotating-books): Highlighting alone does little for memory. How to mark fewer lines, write notes worth rereading, and turn highlights into something you remember.
+- [Reading and audiobook statistics for 2026](https://audiovolta.com/reading-statistics): How many people read for pleasure, how many listen to audiobooks, and how AI narration is seen, each with its source, its year and what it measured.
+

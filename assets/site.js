@@ -1,10 +1,9 @@
 /*
- * audiovolta.com: the home page's few moving parts.
- * - The headline lights word by word, once, the way the app's read-along lights a sentence.
- * - The read-along card plays three real lines from the app (app/src/helloClips.ts: the engine's own audio and word
- *   timings) and lights each word as it is spoken.
- * - Each voice plays the preview the app plays (app/assets/voice-samples).
- * - The film plays with sound only when asked.
+ * audiovolta.com: the few moving parts, shared by every page.
+ * - The home page's headline lights word by word, once, the way the app's read-along lights a sentence.
+ * - Read-along cards play real narration from the app's engine (site/voices) and light each word as it is spoken.
+ * - Recordings of the app play silently while on screen; films play with sound only when asked.
+ * - The page of type and the three clocks respond to the visitor.
  * Only one thing makes sound at a time. With reduced motion, nothing moves on its own; with no script, everything is
  * still on the page and readable.
  */
@@ -57,30 +56,13 @@
     }
   }
 
-  /* The read-along card. Timings are [start, end] in seconds for each word of `text` split on spaces. */
-  var CLIPS = [
-    {
-      src: 'media/clips/oz-melt.m4a', voice: 'Juniper', voiceKey: 'juniper', book: 'The Wonderful Wizard of Oz',
-      text: '“See what you have done!” she screamed. “In a minute I shall melt away.”',
-      words: [[0, 0.43], [0.43, 0.63], [0.63, 0.79], [0.79, 0.99], [0.99, 1.83], [1.83, 2.07], [2.07, 3.15], [3.15, 3.27], [3.27, 3.39], [3.39, 3.67], [3.67, 3.91], [3.91, 4.19], [4.19, 4.59], [4.59, 5.08]],
-      length: 5.34
-    },
-    {
-      src: 'media/clips/ti-jim.m4a', voice: 'Rowan', voiceKey: 'rowan', book: 'Treasure Island',
-      text: '“Jim,” he whispered, “take that, and stand by for trouble.”',
-      words: [[0, 0.63], [0.63, 0.75], [0.75, 1.43], [1.43, 1.63], [1.63, 1.95], [1.95, 2.31], [2.31, 2.67], [2.67, 2.91], [2.91, 3.07], [3.07, 3.48]],
-      length: 3.73
-    },
-    {
-      src: 'media/clips/oz-witch-laugh.m4a', voice: 'Juniper', voiceKey: 'juniper', book: 'The Wonderful Wizard of Oz',
-      text: '“I shall keep it, just the same,” said the Witch, laughing at her, “and someday I shall get the other one from you, too.”',
-      words: [[0, 1.05], [1.05, 1.29], [1.29, 1.57], [1.57, 1.89], [1.89, 2.13], [2.13, 2.33], [2.33, 3.01], [3.01, 3.25], [3.25, 3.37], [3.37, 3.89], [3.89, 4.21], [4.21, 4.41], [4.41, 5.01], [5.01, 5.25], [5.25, 5.81], [5.81, 6.09], [6.09, 6.29], [6.29, 6.45], [6.45, 6.65], [6.65, 6.97], [6.97, 7.21], [7.21, 7.45], [7.45, 7.65], [7.65, 8.15]],
-      length: 8.41
-    }
-  ];
+  /* Read-along cards. Each names its clips (data-reader); the words and the engine's own timings, [start, end] in
+     seconds for each word split on spaces, are in the page (#clips, written by build.py). */
+  var clipData = document.getElementById('clips');
+  var CLIPS = clipData ? JSON.parse(clipData.textContent) : {};
 
-  var reader = document.querySelector('[data-reader]');
-  if (reader) {
+  function readAlong(reader) {
+    var ids = reader.getAttribute('data-reader').split(',');
     var textEl = reader.querySelector('[data-reader-text]');
     var playBtn = reader.querySelector('[data-reader-play]');
     var fill = reader.querySelector('[data-reader-fill]');
@@ -97,10 +79,10 @@
     // Every line is on the page at once, stacked in one cell, so the card keeps the height of the longest; only the
     // chosen one shows. Each word is its own span, lit by the clip's timings.
     textEl.textContent = '';
-    var lines = CLIPS.map(function (clip) {
+    var lines = ids.map(function (id) {
       var p = document.createElement('p');
       p.className = 'reader__line';
-      var spans = clip.text.split(' ').map(function (w, n, all) {
+      var spans = CLIPS[id].text.split(' ').map(function (w, n, all) {
         var s = document.createElement('span');
         s.className = 'w';
         s.textContent = w;
@@ -111,30 +93,26 @@
       textEl.appendChild(p);
       return { el: p, spans: spans };
     });
-    var spans = lines[0].spans;
 
     function render(i) {
-      var clip = CLIPS[i];
+      var clip = CLIPS[ids[i]];
       lines.forEach(function (line, n) {
         if (n === i) line.el.removeAttribute('aria-hidden'); else line.el.setAttribute('aria-hidden', 'true');
         line.spans.forEach(function (s) { s.classList.remove('is-read', 'is-now'); });
       });
-      spans = lines[i].spans;
       bookEl.textContent = clip.book;
       voiceEl.textContent = clip.voice;
       dotEl.textContent = clip.voice.charAt(0);
-      dotEl.setAttribute('data-voice', clip.voiceKey);
       fill.style.transform = 'scaleX(0)';
       timeEl.textContent = clock(clip.length);
-      playBtn.setAttribute('aria-label', 'Play the sample: ' + clip.voice + ' reading ' + clip.book);
+      playBtn.setAttribute('aria-label', 'Play: ' + clip.voice + ' reading ' + clip.book);
     }
 
     function paint() {
-      var clip = CLIPS[current];
+      var clip = CLIPS[ids[current]];
       var t = audio.currentTime;
       clip.words.forEach(function (span, n) {
-        var el = spans[n];
-        if (!el) return;
+        var el = lines[current].spans[n];
         el.classList.toggle('is-read', t >= span[0]);
         el.classList.toggle('is-now', t >= span[0] && t < span[1]);
       });
@@ -148,20 +126,20 @@
       if (!on) playBtn.removeAttribute('aria-busy');
     }
 
-    var readerPlayer = {
-      stop: function () { if (!audio.paused) audio.pause(); }
-    };
-    players.push(readerPlayer);
+    var player = { stop: function () { if (!audio.paused) audio.pause(); } };
+    players.push(player);
 
     function start() {
-      var clip = CLIPS[current];
-      if (!audio.src || audio.src.indexOf(clip.src) === -1) audio.src = clip.src;
+      var clip = CLIPS[ids[current]];
+      var src = 'media/voices/' + ids[current] + '.m4a?v=1223';
+      if (!audio.src || audio.src.indexOf(src) === -1) audio.src = src;
       if (audio.ended || audio.currentTime >= clip.length - 0.05) audio.currentTime = 0;
-      claim(readerPlayer);
+      claim(player);
+      reader.classList.add('is-reading');
       setPlaying(true);
       playBtn.setAttribute('aria-busy', 'true');
       var p = audio.play();
-      if (p && p.catch) p.catch(function () { setPlaying(false); });
+      if (p && p.catch) p.catch(function () { setPlaying(false); reader.classList.remove('is-reading'); });
     }
 
     playBtn.addEventListener('click', function () {
@@ -176,37 +154,39 @@
     audio.addEventListener('pause', function () { setPlaying(false); cancelAnimationFrame(frame); paint(); });
     audio.addEventListener('ended', function () {
       setPlaying(false);
-      spans.forEach(function (el) { el.classList.remove('is-now'); el.classList.add('is-read'); });
-      fill.style.transform = 'scaleX(1)';
-      timeEl.textContent = clock(CLIPS[current].length);
+      reader.classList.remove('is-reading');
+      render(current);
     });
 
     picks.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var i = Number(btn.getAttribute('data-clip'));
         picks.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         var wasPlaying = !audio.paused;
         audio.pause();
-        current = i;
-        audio.src = CLIPS[i].src;
-        render(i);
+        reader.classList.remove('is-reading');
+        current = Number(btn.getAttribute('data-clip'));
+        audio.removeAttribute('src');
+        render(current);
         if (wasPlaying) start();
       });
     });
 
     render(0);
+    return { el: reader, start: function () { if (audio.paused) start(); }, button: playBtn };
+  }
 
-    var heroPlay = document.querySelector('[data-hero-play]');
-    if (heroPlay) {
-      heroPlay.addEventListener('click', function () {
-        var rect = reader.getBoundingClientRect();
-        if (rect.top < 0 || rect.bottom > window.innerHeight) {
-          reader.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        }
-        if (audio.paused) start();
-        playBtn.focus({ preventScroll: true });
-      });
-    }
+  var readers = Array.prototype.map.call(document.querySelectorAll('[data-reader]'), readAlong);
+  var heroPlay = document.querySelector('[data-hero-play]');
+  if (heroPlay && readers.length) {
+    heroPlay.addEventListener('click', function () {
+      var first = readers[0];
+      var rect = first.el.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        first.el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+      first.start();
+      first.button.focus({ preventScroll: true });
+    });
   }
 
   /* Voice previews. */
@@ -234,7 +214,7 @@
         reset(active);
         active = btn;
         claim(voicePlayer);
-        sample.src = 'media/voices/' + btn.getAttribute('data-sample') + '.m4a';
+        sample.src = 'media/voices/' + btn.getAttribute('data-sample') + '.m4a?v=1223';
         btn.setAttribute('aria-pressed', 'true');
         btn.setAttribute('aria-busy', 'true');
         var label = btn.querySelector('.visually-hidden');
@@ -265,24 +245,115 @@
     film.addEventListener('play', function () { claim(filmPlayer); });
   }
 
-  /* Hero film: the people shots play silently behind the headline. Upright phones get the upright cut. It never
-     starts with reduced motion, and it pauses whenever the hero is off screen, so it costs nothing while reading. */
+  /* Silent films and recordings: they play only while on screen, never by themselves with reduced motion, and each has
+     its own button to stop or start it. Pressing the button is remembered over scrolling. */
+  function silent(video, holder, button, name) {
+    var wanted = !reduceMotion;
+    var seen = false;
+    function apply() {
+      if (wanted && seen) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else video.pause();
+    }
+    function show() {
+      holder.classList.toggle('is-playing', !video.paused);
+      button.setAttribute('aria-label', (video.paused ? 'Play ' : 'Pause ') + name);
+    }
+    video.addEventListener('play', show);
+    video.addEventListener('pause', show);
+    button.addEventListener('click', function () { wanted = video.paused; seen = true; apply(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; apply(); }, { threshold: 0.2 }).observe(video);
+    }
+    show();
+  }
+  document.querySelectorAll('[data-loop]').forEach(function (d) {
+    silent(d.querySelector('video'), d, d.querySelector('[data-loop-toggle]'), 'the recording');
+  });
+
+  /* Upright phones get the upright cut of the hero film. */
   var heroVideo = document.querySelector('[data-hero-video]');
   if (heroVideo) {
     var tall = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
     heroVideo.poster = heroVideo.getAttribute(tall ? 'data-tall-poster' : 'data-wide-poster');
-    if (!reduceMotion) {
-      heroVideo.src = heroVideo.getAttribute(tall ? 'data-tall' : 'data-wide');
-      heroVideo.preload = 'auto';
-      var heroOn = function (on) {
-        if (on) { var p = heroVideo.play(); if (p && p.catch) p.catch(function () {}); } else heroVideo.pause();
-      };
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) { heroOn(entries[0].isIntersecting); }, { threshold: 0.05 }).observe(heroVideo);
-      } else {
-        heroOn(true);
-      }
+    heroVideo.src = heroVideo.getAttribute(tall ? 'data-tall' : 'data-wide');
+    var heroToggle = document.querySelector('[data-hero-toggle]');
+    heroToggle.hidden = false;
+    silent(heroVideo, heroVideo.closest('.hero'), heroToggle, 'the background film');
+  }
+
+  /* Recordings with sound start only when asked. */
+  document.querySelectorAll('[data-sound]').forEach(function (d) {
+    var video = d.querySelector('video');
+    var button = d.querySelector('[data-sound-play]');
+    var player = { stop: function () { if (!video.paused) video.pause(); } };
+    players.push(player);
+    button.addEventListener('click', function () {
+      if (!video.paused) { video.pause(); return; }
+      claim(player);
+      if (video.ended) video.currentTime = 0;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    video.addEventListener('click', function () { if (!video.paused) video.pause(); });
+    ['play', 'pause', 'ended'].forEach(function (e) {
+      video.addEventListener(e, function () { d.classList.toggle('is-playing', !video.paused && !video.ended); });
+    });
+  });
+
+  /* The page visitors can change: font, line spacing, size. */
+  document.querySelectorAll('[data-typeset]').forEach(function (form) {
+    var page = form.querySelector('.typeset__page');
+    var out = form.querySelector('output');
+    function set() {
+      page.setAttribute('data-font', form.elements.font.value);
+      page.setAttribute('data-space', form.elements.space.value);
+      page.style.setProperty('--size', form.elements.size.value);
+      out.textContent = form.elements.size.value;
     }
+    form.addEventListener('input', set);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    set();
+  });
+
+  /* Three clocks, in real time: how much narration each has made since Start. A bar is one hour. */
+  document.querySelectorAll('[data-race]').forEach(function (race) {
+    var button = race.querySelector('[data-race-start]');
+    var label = button.querySelector('span');
+    var note = race.querySelector('[data-race-note]');
+    var rows = Array.prototype.map.call(race.querySelectorAll('[data-speed]'), function (row) {
+      return { speed: Number(row.getAttribute('data-speed')), bar: row.querySelector('i'), time: row.querySelector('[data-race-time]') };
+    });
+    var from = 0;
+    var timer = 0;
+    var HOUR = 3600;
+    function draw(t) {
+      rows.forEach(function (r) {
+        var made = Math.min(HOUR, t * r.speed);
+        r.bar.style.transform = 'scaleX(' + made / HOUR + ')';
+        r.time.textContent = made >= HOUR ? '1:00:00' : clock(Math.floor(made));
+      });
+    }
+    function tick() {
+      var t = (performance.now() - from) / 1000;
+      var end = HOUR / rows[0].speed;
+      draw(Math.min(t, end));
+      if (t < end) { timer = requestAnimationFrame(tick); return; }
+      label.textContent = 'Run it again';
+      note.textContent = 'An hour of narration in ' + end.toFixed(1) + ' seconds. In that time the iPhone 13 made ' + Math.floor(end * rows[1].speed) + ' seconds of it, and you would have heard ' + Math.floor(end) + '.';
+    }
+    button.addEventListener('click', function () {
+      cancelAnimationFrame(timer);
+      from = performance.now();
+      label.textContent = 'Start over';
+      note.textContent = 'Each number is the narration made so far.';
+      tick();
+    });
+  });
+
+  /* The menu closes when you choose a page, press Escape or tap elsewhere. */
+  var menu = document.querySelector('.menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && !menu.querySelector('summary').contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
   }
 
   /* "Watch the film" brings the explainer into view and starts it with sound, as the film's own button does. */

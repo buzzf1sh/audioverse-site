@@ -96,3 +96,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+---
+The files that start with "demo-" are Latin subsets of the reading fonts the AudioVolta app offers, also under the SIL
+Open Font License: Cormorant Garamond (Copyright 2015 the Cormorant Project Authors), Literata (Copyright 2017 The
+Literata Project Authors), Atkinson Hyperlegible (Copyright 2020 Braille Institute of America, Inc.) and Lexend
+(Copyright 2018 The Lexend Project Authors). demo-dyslexic is a subset of OpenDyslexic, under its own license:
+OpenDyslexic-LICENSE.txt in this folder.

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioVolta Speed: 263x Real Time on One RTX 3090</title>
+<meta name="description" content="How fast AudioVolta’s 376-million-parameter speech model runs on an RTX 3090, an iPhone 13 and a Galaxy S23, how we measured it, and how it compares.">
+<link rel="canonical" href="https://audiovolta.com/speed">
+<meta name="theme-color" content="#060709">
+<meta property="og:site_name" content="AudioVolta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AudioVolta Speed: 263x Real Time on One RTX 3090">
+<meta property="og:description" content="How fast AudioVolta’s 376-million-parameter speech model runs on an RTX 3090, an iPhone 13 and a Galaxy S23, how we measured it, and how it compares.">
+<meta property="og:url" content="https://audiovolta.com/speed">
+<meta property="og:image" content="https://audiovolta.com/media/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AudioVolta. Every book, performed.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Fraunces-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=1223">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/site.js?v=1223" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://audiovolta.com/#org", "name": "AudioVolta", "legalName": "AudioVerseArchives LLC", "url": "https://audiovolta.com/", "logo": "https://audiovolta.com/apple-touch-icon.png", "email": "contact@audiovolta.com"}, {"@type": "Article", "headline": "Speed", "description": "How fast AudioVolta’s 376-million-parameter speech model runs on an RTX 3090, an iPhone 13 and a Galaxy S23, how we measured it, and how it compares.", "image": "https://audiovolta.com/media/link-preview.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@id": "https://audiovolta.com/#org"}, "publisher": {"@id": "https://audiovolta.com/#org"}, "mainEntityOfPage": "https://audiovolta.com/speed", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AudioVolta", "item": "https://audiovolta.com/"}, {"@type": "ListItem", "position": 2, "name": "Speed", "item": "https://audiovolta.com/speed"}]}]}</script>
+</head>
+<body class="page--speed">
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="brand" href="./" aria-label="AudioVolta, home"><img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32"><span class="brand__name">AudioVolta</span></a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="how-it-works">How it works</a></li><li><a href="learn">Learn</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="speed" aria-current=page>Speed</a></li><li><a href="guides">Guides</a></li><li><a href="./#plans">Plans</a></li></ul></nav>
+    <details class="menu">
+      <summary><svg class="icon icon--line" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></summary>
+      <nav aria-label="Menu"><ul><li><a href="how-it-works">How it works</a></li><li><a href="learn">Learn</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="speed" aria-current=page>Speed</a></li><li><a href="guides">Guides</a></li><li><a href="./#plans">Plans</a></li><li><a href="support">Support</a></li><li><a href="contact">Contact</a></li></ul></nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead"><div class="wrap"><h1 class="statement">Speech at 263 times <em>the speed of listening.</em></h1><p class="lead">On a GeForce RTX 3090, a graphics card made for games in 2020, AudioVolta’s engine makes an hour of narration in under 14 seconds. The same speech model, shrunk to fit, runs on an iPhone 13.</p></div></section>
+
+<section class="section section--tight" aria-labelledby="race-title"><div class="wrap"><h2 id="race-title" class="subtitle">See it in <em>real time</em></h2><div class="race" data-race><div class="race__rows"><div class="race__row" data-speed="263"><p class="race__name">GeForce RTX 3090<span>263x</span></p><div class="race__track" aria-hidden="true"><i></i></div><p class="race__time"><span data-race-time>0:00</span></p></div><div class="race__row" data-speed="3.3"><p class="race__name">iPhone 13<span>3.3x</span></p><div class="race__track" aria-hidden="true"><i></i></div><p class="race__time"><span data-race-time>0:00</span></p></div><div class="race__row" data-speed="1"><p class="race__name">You, listening<span>1x</span></p><div class="race__track" aria-hidden="true"><i></i></div><p class="race__time"><span data-race-time>0:00</span></p></div></div><div class="race__foot"><button class="button button--primary" type="button" data-race-start><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Start the clock</span></button><p data-race-note aria-live="polite">Each bar is one hour of narration. The graphics card finishes its hour in 13.7 seconds.</p></div></div></div></section>
+
+<section class="section" aria-labelledby="numbers"><div class="wrap"><h2 id="numbers" class="title">What we <em>measured.</em></h2>
+<div class="table" role="region" aria-label="AudioVolta speed by device" tabindex="0"><table>
+<thead><tr><th scope="col">Device</th><th scope="col">Speed</th><th scope="col">An hour of audio takes</th><th scope="col">How it was run</th></tr></thead>
+<tbody>
+<tr><th scope="row">GeForce RTX 3090, 24 GB</th><td class="num">263x</td><td>13.7 seconds</td><td>Many passages at once. 237x with chapters joined, mastered and saved</td></tr>
+<tr><th scope="row">Graphics cards with 8 GB</th><td class="num">170x</td><td>21 seconds</td><td>Many passages at once</td></tr>
+<tr><th scope="row">iPhone 13</th><td class="num">3.3x</td><td>18 minutes</td><td>8-bit model, while playing a book</td></tr>
+<tr><th scope="row">iPhone 13 Pro</th><td class="num">2.5x</td><td>24 minutes</td><td>16-bit model, phone cool. 1.5x at its hottest</td></tr>
+<tr><th scope="row">Galaxy S23</th><td class="num">2.5x</td><td>24 minutes</td><td>Android, which is coming later</td></tr>
+</tbody></table></div>
+<div class="stat-row" role="group" aria-label="Whole books on one RTX 3090"><div class="stat-card"><p class="stat-card__num">47 min</p><p>for a 185-hour epic: 1,211 chapters narrated, mastered and saved</p></div><div class="stat-card"><p class="stat-card__num">3½ min</p><p>for a 12½-hour novel, start to finish</p></div></div>
+</div></section>
+
+<section class="band band--paper" aria-labelledby="fastest"><div class="wrap split"><div class="split__copy"><h2 id="fastest" class="title">The fastest we know of <em>at this size.</em></h2></div><div class="prose">
+<p>Our speech model has 376 million parameters. As of December 23, 2026, we haven’t found a faster published result, from text to finished audio, for a speech model of 350 to 400 million parameters on a consumer graphics card. If you know of one, <a href="mailto:contact@audiovolta.com?subject=Speed">send it to us</a> and we’ll add it here.</p>
+<p>These are the nearest published results we found on the same card, an RTX 3090:</p>
+<div class="table" role="region" aria-label="Published results on an RTX 3090" tabindex="0"><table>
+<thead><tr><th scope="col">System</th><th scope="col">Speed on an RTX 3090</th><th scope="col">Run</th></tr></thead>
+<tbody>
+<tr><th scope="row">AudioVolta</th><td class="num">263x</td><td>Batched, our measurement</td></tr>
+<tr><th scope="row">Fast F5-TTS</th><td class="num">33x</td><td>Real-time factor 0.030, from the paper&#8288;<sup class="cite"><a href="#source-1" aria-label="Source 1">1</a></sup></td></tr>
+<tr><th scope="row">chatterbox-vllm</th><td class="num">27x</td><td>Batched: 39 min 54 s of audio in 87 s&#8288;<sup class="cite"><a href="#source-2" aria-label="Source 2">2</a></sup></td></tr>
+</tbody></table></div>
+<p><strong>Read this table with care.</strong> Nobody has run all three side by side. Ours handles many passages at once, which is how you narrate a book and not how you’d time a single sentence. The models differ in size and design, and chatterbox-vllm runs a larger one. It shows the scale of the difference, and it isn’t a lab-grade ranking.</p>
+</div></div></section>
+
+<section class="section" aria-labelledby="method"><div class="wrap split"><h2 id="method" class="title">How we <em>measure.</em></h2><div class="prose">
+<ul>
+<li><strong>Speed</strong> is the length of the finished audio divided by the time it took to make. Loading the models isn’t counted.</li>
+<li><strong>The words are checked.</strong> Speed means nothing if the voice skips, so test narration is transcribed and compared with the text.</li>
+<li><strong>Phones read real passages.</strong> The iPhone 13 figure is from the app playing a novel. A warm phone is slower, so we give both numbers where we have them.</li>
+<li><strong>Everything here was measured by us,</strong> on our own hardware, in December 2026. No outside lab has repeated it yet.</li>
+</ul>
+<h3>Counting parameters</h3>
+<p>The speech model, which decides what to say and how, has 376 million. Two more models turn that into sound: 115 million for the voice and 21 million for the final waveform. All together that’s 511 million, and every speed above includes all three.</p>
+<h3>Why it matters to a listener</h3>
+<p>On a phone, speed is quiet. It means the next chapter is ready before you reach it, the phone can rest between passages, and a book can be narrated overnight. There’s no server to pay for by the hour, which is why no plan has a listening limit. See <a href="how-it-works">how it works</a> and <a href="on-device-text-to-speech">on-device or cloud</a>.</p>
+</div></div></section>
+
+<section class="section" aria-labelledby="speed-faq"><div class="wrap split split--faq"><h2 id="speed-faq" class="title">Questions about <em>speed.</em></h2><div class="faq"><details class="faq__item"><summary><h3>What does “real time” mean?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>The speed of listening. At 1x, a minute of audio takes a minute to make. At 263x, an hour takes under 14 seconds.</p></div></details><details class="faq__item"><summary><h3>Is a faster model always better?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>No. Smaller speech models can be faster still on a phone. What’s hard is speed at a size that can act a line. That’s why we compare models of about the same size.</p></div></details><details class="faq__item"><summary><h3>Can I run your engine?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>It’s inside the AudioVolta app. If you’d like it in your own product, or want a catalog narrated, <a href="business">talk to us</a>.</p></div></details></div></div></section>
+<section class="section section--tight sources" aria-labelledby="speed-sources"><div class="wrap"><h2 id="speed-sources" class="subtitle">Sources</h2><ol><li id="source-1">Accelerating flow-matching-based text-to-speech via empirically pruned step sampling (Fast F5-TTS), 2025. arXiv 2505.19931. <a href="https://arxiv.org/abs/2505.19931">arxiv.org</a></li><li id="source-2">chatterbox-vllm: benchmark runs in the project’s README, read December 23, 2026. <a href="https://github.com/randombk/chatterbox-vllm">github.com</a></li></ol></div></section>
+<section class="soon" aria-labelledby="soon-title"><div class="wrap soon__inner" data-reveal><img class="soon__mark" src="assets/mark.png" alt="" width="48" height="48" loading="lazy"><h2 id="soon-title" class="statement">Coming soon to <em>the App Store.</em></h2><p>AudioVolta is made for iPhone and iPad and needs iOS 17 or later. The Android app is coming later.</p><p><a class="button button--ghost" href="./#hear">Hear a sample</a></p></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand"><a class="brand" href="./" aria-label="AudioVolta, home"><img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32"><span class="brand__name">AudioVolta</span></a><p>Every book, <em>performed.</em></p></div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div><h2 class="footer__title">AudioVolta</h2><ul class="footer-links"><li><a href="how-it-works">How it works</a></li><li><a href="learn">Learn</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="speed">Speed</a></li><li><a href="./#plans">Plans</a></li><li><a href="business">For business</a></li></ul></div>
+      <div><h2 class="footer__title">Guides</h2><ul class="footer-links"><li><a href="read-epub-offline-iphone">Listen to an EPUB offline</a></li><li><a href="listen-to-pdf-iphone">Listen to a PDF</a></li><li><a href="drm-free-ebooks">DRM-free ebooks</a></li><li><a href="on-device-text-to-speech">On-device vs. cloud speech</a></li><li><a href="ai-narrator-your-own-voice">A narrator from your voice</a></li><li><a href="reading-while-listening">Reading while listening</a></li><li><a href="dyslexia-fonts">Do dyslexia fonts work?</a></li><li><a href="recitation-and-retrieval-practice">Recitation and memory</a></li><li><a href="copywork">Copywork</a></li><li><a href="annotating-books">Annotating books</a></li><li><a href="reading-statistics">Reading statistics 2026</a></li></ul></div>
+      <div><h2 class="footer__title">Help</h2><ul class="footer-links"><li><a href="support">Support</a></li><li><a href="contact">Contact</a></li><li><a href="privacy">Privacy policy</a></li><li><a href="terms">Terms of Use</a></li></ul></div>
+    </nav>
+    <p class="site-footer__legal">&copy; 2026 AudioVerseArchives LLC, 4601 E Douglas Ave, Suite 150, Wichita, Kansas 67218, United States. Every voice on this site and in our films was made by AudioVolta; scenes with people were made with AI video. Fonts under the <a href="assets/fonts/OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

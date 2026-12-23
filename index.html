@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AudioVolta | Offline AI Audiobooks for iPhone</title>
-<meta name="description" content="Turn DRM-free ebooks into expressive AI audiobooks on your iPhone. Listen offline after setup, choose a voice and follow each word. Hear a free sample.">
+<title>AudioVolta | Offline AI Audiobooks for iPhone and iPad</title>
+<meta name="description" content="Turn your DRM-free ebooks and PDFs into performed audiobooks, narrated on your iPhone or iPad in the voice you choose. Read along, take notes, listen offline.">
 <link rel="canonical" href="https://audiovolta.com/">
 <meta name="theme-color" content="#060709">
+<meta property="og:site_name" content="AudioVolta">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AudioVolta: every book, performed">
-<meta property="og:description" content="Audiobooks narrated on your iPhone, in the voice you choose. Coming soon to the App Store.">
+<meta property="og:title" content="AudioVolta | Offline AI Audiobooks for iPhone and iPad">
+<meta property="og:description" content="Turn your DRM-free ebooks and PDFs into performed audiobooks, narrated on your iPhone or iPad in the voice you choose. Read along, take notes, listen offline.">
 <meta property="og:url" content="https://audiovolta.com/">
 <meta property="og:image" content="https://audiovolta.com/media/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -19,81 +20,77 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Fraunces-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Fraunces-300-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=1223">
 <script>document.documentElement.classList.add('js');</script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=1223" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://audiovolta.com/#org", "name": "AudioVolta", "legalName": "AudioVerseArchives LLC", "url": "https://audiovolta.com/", "logo": "https://audiovolta.com/apple-touch-icon.png", "email": "contact@audiovolta.com"}, {"@type": "WebSite", "@id": "https://audiovolta.com/#site", "name": "AudioVolta", "url": "https://audiovolta.com/", "publisher": {"@id": "https://audiovolta.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://audiovolta.com/#app", "name": "AudioVolta", "operatingSystem": "iOS 17 or later", "applicationCategory": "EntertainmentApplication", "url": "https://audiovolta.com/", "description": "AudioVolta reads your ebooks and PDFs aloud in the voice you choose, and makes the narration on your iPhone or iPad, with no connection needed after setup.", "featureList": ["Narration made on the device", "Word by word read-along", "EPUB, PDF, MOBI, AZW3, DOCX and other DRM-free files", "More than 2,300 public-domain classics", "Copywork, recitation and spaced practice", "Highlights, notes and an offline dictionary"], "offers": [{"@type": "Offer", "name": "Yearly", "price": "29.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Monthly", "price": "4.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Lifetime", "price": "49.99", "priceCurrency": "USD"}], "publisher": {"@id": "https://audiovolta.com/#org"}}, {"@type": "VideoObject", "name": "How AudioVolta works", "description": "A short film: choose a book and a voice, and AudioVolta narrates it on your iPhone.", "thumbnailUrl": "https://audiovolta.com/media/films/explainer-poster.jpg", "contentUrl": "https://audiovolta.com/media/films/explainer.mp4", "uploadDate": "2026-12-18T00:00:00Z", "duration": "PT1M27S"}]}</script>
 </head>
-<body class="home">
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
-  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
-  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
-  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-</svg>
-
+<body class="page--index">
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="site-header site-header--over">
   <div class="wrap site-header__row">
-    <a class="brand" href="./" aria-label="AudioVolta, home">
-      <img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32">
-      <span class="brand__name">AudioVolta</span>
-    </a>
-    <nav aria-label="Main">
-      <ul class="nav">
-        <li class="nav__wide"><a href="#film">How it works</a></li>
-        <li class="nav__wide"><a href="#voices">Voices</a></li>
-        <li class="nav__wide"><a href="#plans">Plans</a></li>
-        <li class="nav__wide"><a href="#business">For business</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="support">Support</a></li>
-      </ul>
-    </nav>
+    <a class="brand" href="./" aria-label="AudioVolta, home"><img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32"><span class="brand__name">AudioVolta</span></a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="how-it-works">How it works</a></li><li><a href="learn">Learn</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="speed">Speed</a></li><li><a href="guides">Guides</a></li><li><a href="./#plans">Plans</a></li></ul></nav>
+    <details class="menu">
+      <summary><svg class="icon icon--line" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></summary>
+      <nav aria-label="Menu"><ul><li><a href="how-it-works">How it works</a></li><li><a href="learn">Learn</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="speed">Speed</a></li><li><a href="guides">Guides</a></li><li><a href="./#plans">Plans</a></li><li><a href="support">Support</a></li><li><a href="contact">Contact</a></li></ul></nav>
+    </details>
   </div>
 </header>
-
 <main id="main">
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media" aria-hidden="true">
-      <video class="hero__video" data-hero-video muted playsinline loop preload="none"
-        data-wide="media/films/hero-wide.mp4" data-wide-poster="media/films/hero-wide.jpg"
-        data-tall="media/films/hero-tall.mp4" data-tall-poster="media/films/hero-tall.jpg"
-        poster="media/films/hero-wide.jpg"></video>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" data-hero>
+    <video class="hero__video" data-hero-video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
+      data-wide="media/films/hero-wide.mp4" data-wide-poster="media/films/hero-wide.jpg"
+      data-tall="media/films/hero-tall.mp4" data-tall-poster="media/films/hero-tall.jpg" poster="media/films/hero-wide.jpg"></video>
+  </div>
+  <div class="wrap hero__inner">
+    <p class="eyebrow">Audiobooks, narrated on your iPhone and iPad</p>
+    <h1 id="hero-title" class="display" data-light>Every book, <em>performed.</em></h1>
+    <div class="hero__actions">
+      <button class="button button--primary" type="button" data-hero-play><svg class="icon icon--line" aria-hidden="true"><use href="#i-headphones"/></svg><span>Hear a sample</span></button>
+      <button class="button button--ghost" type="button" data-watch><svg class="icon icon--line" aria-hidden="true"><use href="#i-play"/></svg><span>Watch the film</span><span class="button__meta">1:27</span></button>
     </div>
-    <div class="wrap hero__inner">
-      <p class="eyebrow">Audiobooks, narrated on your iPhone</p>
-      <h1 id="hero-title" class="display" data-light>Every book, <em>performed.</em></h1>
-      <div class="hero__actions">
-        <button class="button button--primary" type="button" data-watch>
-          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
-          <span>Watch the film</span>
-          <span class="button__meta">1:27</span>
-        </button>
-        <button class="button button--ghost" type="button" data-hero-play>
-          <svg class="icon icon--line" aria-hidden="true"><use href="#i-headphones"/></svg>
-          <span>Hear a sample</span>
-        </button>
-      </div>
-      <p class="hero__soon">Coming soon to the App Store</p>
-    </div>
-  </section>
+    <p class="hero__soon">Coming soon to the App Store</p>
+  </div>
+  <button class="hero__pause" type="button" data-hero-toggle hidden aria-label="Pause the background film"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+</section>
 
-  <section class="film section" id="film" aria-labelledby="film-title">
-    <div class="wrap">
-      <div class="intro" data-reveal>
-        <h2 id="film-title" class="intro__line">Any book, read aloud in the voice you choose, and made right on your phone <em>as you listen.</em></h2>
-        <p class="intro__sub">The classics, the ebooks you already own, even the story nobody ever recorded.</p>
-      </div>
-      <div class="film__frame" data-reveal>
+<section class="hear section" id="hear" aria-labelledby="hear-title">
+  <div class="wrap hear__grid" id="voices">
+    <div class="hear__copy" data-reveal>
+      <h2 id="hear-title" class="title">When the page says whispered, <em>it whispers.</em></h2>
+      <p>AudioVolta reads the cues around every line, so a scream, a whisper or a laugh comes out the way the book tells it. This is the app’s own narration, with the words lit the way the app lights them.</p>
+      <a class="link-arrow" href="how-it-works">How a phone performs a book<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div data-reveal><div class="reader" role="group" aria-label="Read-along sample" data-reader="oz-melt,ti-jim,oz-witch-laugh">
+  <div class="reader__top"><p class="reader__book" data-reader-book>The Wonderful Wizard of Oz</p><p class="voice-chip"><span class="voice-chip__dot" data-reader-dot aria-hidden="true">J</span><span data-reader-voice>Juniper</span></p></div>
+  <div class="reader__text" data-reader-text><p class="reader__line">“See what you have done!” she screamed. “In a minute I shall melt away.”</p><p class="reader__line" aria-hidden=true>“Jim,” he whispered, “take that, and stand by for trouble.”</p><p class="reader__line" aria-hidden=true>“I shall keep it, just the same,” said the Witch, laughing at her, “and someday I shall get the other one from you, too.”</p></div>
+  <div class="reader__controls"><button class="play" type="button" data-reader-play aria-label="Play"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="spinner" aria-hidden="true"></span></button><div class="reader__track" aria-hidden="true"><span class="reader__fill" data-reader-fill></span></div><span class="reader__time" data-reader-time>0:04</span></div>
+  <div class="segmented" role="group" aria-label="Choose a line"><button type="button" class="segmented__item" aria-pressed="true" data-clip="0">A scream</button><button type="button" class="segmented__item" aria-pressed="false" data-clip="1">A whisper</button><button type="button" class="segmented__item" aria-pressed="false" data-clip="2">A laugh</button></div>
+</div></div>
+    <div class="cast" data-reveal>
+      <div class="cast__head"><h3 class="subtitle">Choose who reads <em>to you.</em></h3><p>A cast of studio narrators, each with a character of their own, and room for one more: you.</p></div>
+      <ul class="cast__list">
+          <li><button class="voice" type="button" data-sample="juniper" aria-pressed="false"><span class="voice__dot" aria-hidden="true">J</span><span class="voice__text"><span class="voice__name">Juniper</span><span class="voice__desc">Soft and slow, for drifting off</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Juniper's sample</span></button></li>
+          <li><button class="voice" type="button" data-sample="rowan" aria-pressed="false"><span class="voice__dot" aria-hidden="true">R</span><span class="voice__text"><span class="voice__name">Rowan</span><span class="voice__desc">Deep and steady, for epic fantasy</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Rowan's sample</span></button></li>
+          <li><button class="voice" type="button" data-sample="margaret" aria-pressed="false"><span class="voice__dot" aria-hidden="true">M</span><span class="voice__text"><span class="voice__name">Margaret</span><span class="voice__desc">Crisp and British, for a mystery</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Margaret's sample</span></button></li>
+          <li><button class="voice" type="button" data-sample="silas" aria-pressed="false"><span class="voice__dot" aria-hidden="true">S</span><span class="voice__text"><span class="voice__name">Silas</span><span class="voice__desc">Low, gravelly, a little ominous</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Silas's sample</span></button></li>
+          <li><button class="voice" type="button" data-sample="elena" aria-pressed="false"><span class="voice__dot" aria-hidden="true">E</span><span class="voice__text"><span class="voice__name">Elena</span><span class="voice__desc">Warm, with a smile in every line</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Elena's sample</span></button></li>
+          <li class="cast__yours"><div class="voice voice--yours"><span class="voice__dot" aria-hidden="true"><svg class="icon icon--line"><use href="#i-mic"/></svg></span><span class="voice__text"><span class="voice__name">Your voice</span><span class="voice__desc">Read a short passage aloud and it becomes a narrator, made on your phone</span></span></div></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section class="film section" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="intro" data-reveal>
+      <h2 id="film-title" class="intro__line">Any book, read aloud in the voice you choose, and made right on your phone <em>as you listen.</em></h2>
+    </div>
+    <div class="film__frame" data-reveal>
         <video class="film__video" data-film preload="none" playsinline poster="media/films/explainer-poster.jpg" width="1920" height="1080" aria-label="How AudioVolta works, a film with sound">
           <source src="media/films/explainer.mp4?v=1218" type="video/mp4">
           <track kind="captions" src="media/films/explainer.vtt?v=1218" srclang="en" label="English">
@@ -106,108 +103,64 @@
           </span>
         </button>
       </div>
+  </div>
+</section>
+
+<section class="band band--paper" id="learn" aria-labelledby="learn-title">
+  <div class="wrap split split--media">
+    <div class="split__copy" data-reveal>
+      <h2 id="learn-title" class="title">Keep a line <em>for good.</em></h2>
+      <p>Hold a sentence and it lifts off the page. Copy it by hand, then again tomorrow with some of the words missing, then from memory. Reciting and coming back later are two of the best-tested ways to remember what you read.</p>
+      <p class="links"><a class="link-arrow" href="learn">See Practice and the Journal<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link-arrow" href="recitation-and-retrieval-practice">The research on reciting<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
-  </section>
+    <div data-reveal><div class="device device--pad" data-loop><video src="media/video/pad-practice.mp4" poster="media/app/pad-practice.webp" width="1440" height="1000" muted loop playsinline preload="none" aria-label="On an iPad, a sentence lifts off a textbook page and is copied by hand beside it. Each word dims once it is written."></video><button class="device__toggle" type="button" data-loop-toggle aria-label="Play the recording"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg></button></div></div>
+  </div>
+</section>
 
-  <section class="hear section" id="voices" aria-labelledby="hear-title">
-    <div class="wrap hear__grid">
-      <div class="hear__copy" data-reveal>
-        <p class="eyebrow">Hear it</p>
-        <h2 id="hear-title" class="title">When the page says whispered, <em>it whispers.</em></h2>
-        <p>AudioVolta reads the cues around every line, so a scream, a whisper or a laugh comes out the way the book tells it. These are the app&rsquo;s own narration, with the words lit the way the app lights them.</p>
-      </div>
-
-      <figure class="reader" data-reader data-reveal aria-label="Read-along sample">
-        <div class="reader__top">
-          <p class="reader__book" data-reader-book>The Wonderful Wizard of Oz</p>
-          <p class="voice-chip"><span class="voice-chip__dot" data-voice="juniper" data-reader-dot aria-hidden="true">J</span><span data-reader-voice>Juniper</span></p>
-        </div>
-        <div class="reader__text" data-reader-text><p class="reader__line">&ldquo;See what you have done!&rdquo; she screamed. &ldquo;In a minute I shall melt away.&rdquo;</p></div>
-        <div class="reader__controls">
-          <button class="play" type="button" data-reader-play aria-label="Play the sample">
-            <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
-            <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
-            <span class="spinner" aria-hidden="true"></span>
-          </button>
-          <div class="reader__track" aria-hidden="true"><span class="reader__fill" data-reader-fill></span></div>
-          <span class="reader__time" data-reader-time>0:05</span>
-        </div>
-        <div class="segmented" role="group" aria-label="Choose a line">
-          <button type="button" class="segmented__item" aria-pressed="true" data-clip="0">A scream</button>
-          <button type="button" class="segmented__item" aria-pressed="false" data-clip="1">A whisper</button>
-          <button type="button" class="segmented__item" aria-pressed="false" data-clip="2">A laugh</button>
-        </div>
-      </figure>
-
-      <div class="cast" data-reveal>
-        <div class="cast__head">
-          <h3 class="subtitle">Choose who reads <em>to you.</em></h3>
-          <p>A cast of studio narrators, each with a character of their own, and room for one more: you.</p>
-        </div>
-        <ul class="cast__list">
-          <li><button class="voice" type="button" data-sample="juniper" aria-pressed="false"><span class="voice__dot" aria-hidden="true">J</span><span class="voice__text"><span class="voice__name">Juniper</span><span class="voice__desc">Soft and slow, for drifting off</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Juniper's sample</span></button></li>
-          <li><button class="voice" type="button" data-sample="rowan" aria-pressed="false"><span class="voice__dot" aria-hidden="true">R</span><span class="voice__text"><span class="voice__name">Rowan</span><span class="voice__desc">Deep and steady, for epic fantasy</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Rowan's sample</span></button></li>
-          <li><button class="voice" type="button" data-sample="margaret" aria-pressed="false"><span class="voice__dot" aria-hidden="true">M</span><span class="voice__text"><span class="voice__name">Margaret</span><span class="voice__desc">Crisp and British, for a mystery</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Margaret's sample</span></button></li>
-          <li><button class="voice" type="button" data-sample="silas" aria-pressed="false"><span class="voice__dot" aria-hidden="true">S</span><span class="voice__text"><span class="voice__name">Silas</span><span class="voice__desc">Low, gravelly, a little ominous</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Silas's sample</span></button></li>
-          <li><button class="voice" type="button" data-sample="elena" aria-pressed="false"><span class="voice__dot" aria-hidden="true">E</span><span class="voice__text"><span class="voice__name">Elena</span><span class="voice__desc">Warm, with a smile in every line</span></span><span class="voice__state" aria-hidden="true"><svg class="icon icon--play"><use href="#i-play"/></svg><span class="bars"><i></i><i></i><i></i></span></span><span class="visually-hidden">Play Elena's sample</span></button></li>
-          <li class="cast__yours"><div class="voice voice--yours"><span class="voice__dot" aria-hidden="true"><svg class="icon icon--line"><use href="#i-mic"/></svg></span><span class="voice__text"><span class="voice__name">Your voice</span><span class="voice__desc">Read a short passage aloud and it becomes a narrator, made on your phone</span></span></div></li>
-        </ul>
-      </div>
+<section class="section" id="books" aria-labelledby="books-title">
+  <div class="wrap">
+    <div class="head" data-reveal><h2 id="books-title" class="title">Bring the book. <em>Any book.</em></h2><p>Open the DRM-free ebooks and PDFs you already own, or start with more than 2,300 classics. Textbooks keep their own pages, with every word lighting in place.</p></div>
+    <div class="mosaic">
+      <figure class="mosaic__wide" data-reveal><div class="device device--pad" data-sound><video src="media/video/pad-read.mp4" poster="media/app/pad-read.webp" width="1440" height="1000" playsinline preload="none" aria-label="Two pages of an astronomy textbook on iPad. Each word lights up as it is read aloud."></video><button class="device__sound" type="button" data-sound-play><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Hear the page</span></button></div><figcaption><h3>Read the <em>real page.</em></h3><p>PDFs stay the way they were printed, two pages at a time on iPad. <a href="listen-to-pdf-iphone">How PDFs are read</a></p></figcaption></figure>
+      <figure class="mosaic__tall" data-reveal><div class="device device--phone" data-loop><video src="media/video/phone-read.mp4" poster="media/app/phone-read.webp" width="660" height="1434" muted loop playsinline preload="none" aria-label="The iPhone player with The Secret Garden. Words light one at a time."></video><button class="device__toggle" type="button" data-loop-toggle aria-label="Play the recording"><svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg></button></div><figcaption><h3>Follow <em>every word.</em></h3><p>Tap one to jump there, or hold it to look it up in the offline dictionary.</p></figcaption></figure>
+      <figure class="mosaic__two" data-reveal><div class="device device--duo"><img src="media/app/duo-open.webp" alt="An iPhone Duo, open, with one textbook page on each side of the fold." width="1200" height="845" loading=lazy decoding="async"></div><figcaption><h3>Open it <em>up.</em></h3><p>On iPhone Duo there’s a page on each side.</p></figcaption></figure>
+      <figure data-reveal><div class="device device--pane"><img src="media/app/explore.webp" alt="The Explore screen with Dracula, Frankenstein, The Wonderful Wizard of Oz and more." width="1200" height="1449" loading=lazy decoding="async"></div><figcaption><h3>Start with a <em>classic.</em></h3><p>Dracula and Pride and Prejudice are there the first time you open the app.</p></figcaption></figure>
+      <figure data-reveal><div class="device device--pane"><img src="media/app/margin.webp" alt="A page of Dracula with a highlighted sentence and its note in the margin." width="1200" height="1215" loading=lazy decoding="async"></div><figcaption><h3>Write in the <em>margins.</em></h3><p>Highlights and notes sit beside their line and gather in your Journal. <a href="annotating-books">Notes worth keeping</a></p></figcaption></figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="tour section" id="books" aria-labelledby="tour-title">
-    <div class="wrap">
-      <div class="tour__head" data-reveal>
-        <p class="eyebrow">Made for long listening</p>
-        <h2 id="tour-title" class="title">Everything a reader needs, <em>nothing in the way.</em></h2>
-      </div>
-      <div class="tiles" data-reveal>
-        <article class="tile tile--lead">
-          <div class="tile__shot"><img src="media/films/app-page.jpg" alt="A textbook page with a diagram, open in AudioVolta on iPad" width="720" height="823" loading="lazy"></div>
-          <div class="tile__copy">
-            <h3 class="tile__title">Read the <em>real page.</em></h3>
-            <p>Words light up as they&rsquo;re spoken. PDFs keep their own pages, diagrams and all. Tap a word to jump there, or hold it to highlight or look it up.</p>
-          </div>
-        </article>
-        <article class="tile">
-          <div class="tile__shot"><img src="media/films/app-explore.jpg" alt="The Explore screen, with classics ready to play" width="720" height="926" loading="lazy"></div>
-          <div class="tile__copy">
-            <h3 class="tile__title">Pick a <em>book.</em></h3>
-            <p>More than 2,300 free classics are ready to go, and the ebooks you already own open too.</p>
-          </div>
-        </article>
-        <article class="tile">
-          <div class="tile__shot"><img src="media/films/app-journal.jpg" alt="Highlighted lines and margin notes in Dracula" width="720" height="850" loading="lazy"></div>
-          <div class="tile__copy">
-            <h3 class="tile__title">Save what <em>you love.</em></h3>
-            <p>Highlights, notes and bookmarks gather in your Journal, and a widget brings a favorite line back now and then.</p>
-          </div>
-        </article>
-        <article class="tile">
-          <div class="tile__shot"><img src="media/films/app-downloads.jpg" alt="Downloads, with a book narrated ahead of time" width="720" height="780" loading="lazy"></div>
-          <div class="tile__copy">
-            <h3 class="tile__title">Ready <em>ahead of time.</em></h3>
-            <p>It narrates ahead while your phone charges, then plays anywhere with no connection. Even an iPhone 13 reads about three times faster than you listen.</p>
-          </div>
-        </article>
-        <article class="tile tile--plain">
-          <div class="tile__copy">
-            <h3 class="tile__title">Your books stay <em>yours.</em></h3>
-            <ul class="assurances">
-              <li><svg class="icon icon--line" aria-hidden="true"><use href="#i-lock"/></svg><span>Your books, their narration and any voice you make stay on your phone.</span></li>
-              <li><svg class="icon icon--line" aria-hidden="true"><use href="#i-user"/></svg><span>No account needed to listen.</span></li>
-              <li><svg class="icon icon--line" aria-hidden="true"><use href="#i-eye-off"/></svg><span>No ads, and you&rsquo;re never tracked.</span></li>
-            </ul>
-            <a class="link-arrow" href="privacy">Privacy policy<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-      </div>
-      <p class="tour__more" data-reveal>Also a sleep timer that fades out gently, an offline dictionary, Pronounce for the names it should say your way, lock screen and AirPods controls, and reading fonts including OpenDyslexic. Opens EPUB, PDF, MOBI, AZW3, DOCX, TXT and more, DRM-free. <a href="read-epub-offline-iphone">How to listen to an EPUB offline on iPhone</a>.</p>
+<section class="section" id="accessibility" aria-labelledby="ease-title">
+  <div class="wrap split">
+    <div class="split__copy" data-reveal>
+      <h2 id="ease-title" class="title">Easier on <em>tired eyes.</em></h2>
+      <p>Read along with the voice, listen without looking, or change the page until it suits you. Try the reading fonts here.</p>
+      <p class="links"><a class="link-arrow" href="accessibility">Reading your way<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link-arrow" href="dyslexia-fonts">Do dyslexia fonts work?<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
-  </section>
+    <div data-reveal><form class="typeset" data-typeset><div class="typeset__page" data-font="literata" data-space="normal"><p>The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself.</p></div><fieldset><legend>Font</legend><div class="chips"><label><input type="radio" name="font" value="classic"><span class="face--classic">Classic</span></label><label><input type="radio" name="font" value="literata" checked><span class="face--literata">Literata</span></label><label><input type="radio" name="font" value="clean"><span class="face--clean">Clean</span></label><label><input type="radio" name="font" value="hyperlegible"><span class="face--hyperlegible">Hyperlegible</span></label><label><input type="radio" name="font" value="lexend"><span class="face--lexend">Lexend</span></label><label><input type="radio" name="font" value="dyslexic"><span class="face--dyslexic">OpenDyslexic</span></label></div></fieldset><fieldset><legend>Line spacing</legend><div class="chips"><label><input type="radio" name="space" value="normal" checked><span>Normal</span></label><label><input type="radio" name="space" value="relaxed"><span>Relaxed</span></label><label><input type="radio" name="space" value="loose"><span>Loose</span></label></div></fieldset><label class="typeset__size"><span>Size</span><input type="range" name="size" min="15" max="28" value="21" aria-label="Text size"><output>21</output></label></form></div>
+  </div>
+</section>
 
-  <section class="plans section" id="plans" aria-labelledby="plans-title">
+<section class="band band--ink" id="speed" aria-labelledby="speed-title">
+  <div class="wrap">
+    <div class="head" data-reveal><h2 id="speed-title" class="title">An hour of audio in <em>under fourteen seconds.</em></h2><p>That’s our engine on one GeForce RTX 3090. The same speech model runs on an iPhone 13, about three times faster than you listen. Press start and watch them in real time.</p></div>
+    <div data-reveal><div class="race" data-race><div class="race__rows"><div class="race__row" data-speed="263"><p class="race__name">GeForce RTX 3090<span>263x</span></p><div class="race__track" aria-hidden="true"><i></i></div><p class="race__time"><span data-race-time>0:00</span></p></div><div class="race__row" data-speed="3.3"><p class="race__name">iPhone 13<span>3.3x</span></p><div class="race__track" aria-hidden="true"><i></i></div><p class="race__time"><span data-race-time>0:00</span></p></div><div class="race__row" data-speed="1"><p class="race__name">You, listening<span>1x</span></p><div class="race__track" aria-hidden="true"><i></i></div><p class="race__time"><span data-race-time>0:00</span></p></div></div><div class="race__foot"><button class="button button--primary" type="button" data-race-start><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Start the clock</span></button><p data-race-note aria-live="polite">Each bar is one hour of narration. The graphics card finishes its hour in 13.7 seconds.</p></div></div></div>
+    <p class="links"><a class="link-arrow" href="speed">How we measured it<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link-arrow" href="business">For publishers and app makers<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section promise" aria-labelledby="yours-title">
+  <div class="wrap promise__row" data-reveal>
+    <h2 id="yours-title" class="subtitle">Your books stay <em>yours.</em></h2>
+    <ul class="assurances">
+      <li><svg class="icon icon--line" aria-hidden="true"><use href="#i-lock"/></svg><span>Your books, their narration and any voice you make stay on your phone.</span></li>
+      <li><svg class="icon icon--line" aria-hidden="true"><use href="#i-user"/></svg><span>No account needed to listen.</span></li>
+      <li><svg class="icon icon--line" aria-hidden="true"><use href="#i-eye-off"/></svg><span>No ads, and you’re never tracked. <a href="privacy">Privacy policy</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="plans section" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
       <div class="plans__head" data-reveal>
         <p class="eyebrow">Plans</p>
@@ -242,118 +195,32 @@
     </div>
   </section>
 
-  <section class="business section" id="business" aria-labelledby="business-title">
-    <div class="wrap">
-      <div class="business__head" data-reveal>
-        <p class="eyebrow">For publishers and platforms</p>
-        <h2 id="business-title" class="title">An hour of audio in <em>under fourteen seconds.</em></h2>
-        <p>The engine inside AudioVolta was tested on a single GeForce RTX 3090. Dozens of full-length novels, narrated in one morning.</p>
-      </div>
+<section class="section" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+    <div class="head" data-reveal><h2 id="guides-title" class="title">For people who <em>love to read.</em></h2><p>Short guides on listening, remembering and getting more out of a book, with their sources.</p></div>
+    <ul class="guides"><li><a class="guide" href="reading-while-listening"><span class="guide__kind">Reading and learning</span><span class="guide__title">Does reading <em>while listening</em> help?</span><span class="guide__desc">Thirty studies, 1,945 people and a small, real gain. Who gets the most from it, and who can skip it.</span><span class="guide__more">2 min read<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li><li><a class="guide" href="copywork"><span class="guide__kind">Reading and learning</span><span class="guide__title">Copywork: learning to write by <em>writing it out</em></span><span class="guide__desc">Copying out good sentences is an old way to learn to write. What Benjamin Franklin did differently, and what research can tell us.</span><span class="guide__more">2 min read<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li><li><a class="guide" href="read-epub-offline-iphone"><span class="guide__kind">Listening</span><span class="guide__title">How to listen to an EPUB <em>offline on iPhone</em></span><span class="guide__desc">What to set up before a flight, and a two-minute test that shows whether an app really works offline.</span><span class="guide__more">2 min read<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li><li><a class="guide" href="reading-statistics"><span class="guide__kind">Reading and learning</span><span class="guide__title">Reading and audiobook <em>statistics for 2026</em></span><span class="guide__desc">Who reads, who listens and what they think of AI narrators, with the source and the catch for each number.</span><span class="guide__more">2 min read<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li></ul>
+    <p class="links"><a class="link-arrow" href="guides">All guides<svg class="icon icon--line" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
 
-      <div class="stats" data-reveal>
-        <div class="stat stat--lead">
-          <p class="stat__num">263<em>&times;</em></p>
-          <p class="stat__label">faster than real time, on one RTX 3090</p>
-        </div>
-        <div class="stat stat--wide">
-          <p class="stat__num">47 min</p>
-          <p class="stat__label">for a 185-hour epic: all 1,211 chapters narrated, mastered and ready to publish</p>
-        </div>
-        <div class="stat">
-          <p class="stat__num">3&frac12; min</p>
-          <p class="stat__label">for a 12&frac12;-hour novel, start to finish</p>
-        </div>
-        <div class="stat">
-          <p class="stat__num">170<em>&times;</em></p>
-          <p class="stat__label">on a graphics card with just 8 GB of memory</p>
-        </div>
-      </div>
+<section class="section" id="questions" aria-labelledby="faq-title">
+  <div class="wrap split split--faq"><h2 id="faq-title" class="title">Questions, <em>answered.</em></h2><div class="faq"><details class="faq__item"><summary><h3>What is AudioVolta?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>An app for iPhone and iPad that reads books aloud in a natural voice. It makes the narration on your device, so it works with books nobody has ever recorded, and it works with no connection.</p></div></details><details class="faq__item"><summary><h3>Which books can I listen to?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>Any DRM-free EPUB, PDF, MOBI, AZW3, DOCX, FB2, RTF, TXT, Markdown or HTML file, plus more than 2,300 public-domain classics that come with the app. See <a href="drm-free-ebooks">how to tell if a book is DRM-free</a>.</p></div></details><details class="faq__item"><summary><h3>Does it work without the internet?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>Yes, after a one-time setup of about 2 GB over Wi-Fi. From then on, new chapters are narrated on your device, even in airplane mode. A subscription may occasionally need a connection to confirm renewal.</p></div></details><details class="faq__item"><summary><h3>Is my book uploaded anywhere?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>No book, and no passage of a book, is uploaded to be read aloud. The <a href="privacy">privacy policy</a> covers everything else.</p></div></details><details class="faq__item"><summary><h3>Can I use my own voice?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>Yes. Read a short passage aloud and it becomes a narrator, made on your phone. You can use someone else’s voice only with their permission. <a href="ai-narrator-your-own-voice">Here’s how to get a good one.</a></p></div></details><details class="faq__item"><summary><h3>How much does it cost?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>$29.99 a year with a 7-day free trial, $4.99 a month, or $49.99 once. Every plan includes everything.</p></div></details><details class="faq__item"><summary><h3>When can I get it?</h3><svg class="icon icon--line" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq__answer"><p>It’s coming soon to the App Store, for iOS 17 or later. The Android app is coming later.</p></div></details></div></div>
+</section>
 
-      <div class="business__more">
-        <div class="business__phones" data-reveal>
-          <h3 class="subtitle">And right <em>on the phone.</em></h3>
-          <p>The same narration, made on the device itself, with no internet and no servers.</p>
-          <ul class="devices">
-            <li><span class="devices__name">iPhone 13</span><span class="devices__num">3.3<em>&times;</em></span><span class="devices__note">real time with the 8-bit model, on an iPhone with 4 GB of memory</span></li>
-            <li><span class="devices__name">iPhone 13 Pro</span><span class="devices__num">1.5<em>&times;</em></span><span class="devices__note">real time with the 16-bit model, even with the phone at its hottest</span></li>
-            <li><span class="devices__name">Galaxy S23</span><span class="devices__num">2.5<em>&times;</em></span><span class="devices__note">real time on Android. The Android app is coming later.</span></li>
-          </ul>
-        </div>
-        <div class="business__offers" data-reveal>
-          <h3 class="subtitle">Work <em>with us.</em></h3>
-          <div class="offers">
-            <article class="offer">
-              <h4 class="offer__name">Your catalog, narrated</h4>
-              <p>Send us your books and get back finished audiobooks, split into chapters and mastered for listening, in our studio voices or one you hold the rights to.</p>
-            </article>
-            <article class="offer">
-              <h4 class="offer__name">The engine, in your app</h4>
-              <p>Build AudioVolta&rsquo;s narration into your own app or device. It runs on the phone itself, so there are no servers to pay for and it works offline.</p>
-            </article>
-          </div>
-          <div class="business__cta">
-            <a class="button button--primary" href="mailto:contact@audiovolta.com?subject=AudioVolta%20for%20business"><svg class="icon icon--line" aria-hidden="true"><use href="#i-mail"/></svg><span>Talk to us</span></a>
-            <p class="note">Tell us about your catalog or your app. Something else in mind? <a href="#contact">Every way to reach us</a> is below.</p>
-          </div>
-        </div>
-      </div>
-
-      <p class="note business__note">Measured by AudioVolta on our own hardware in December 2026: a GeForce RTX 3090 (24 GB), an iPhone 13, an iPhone 13 Pro and a Galaxy S23. Real time is the speed of listening: at 263&times;, an hour of audio takes under 14 seconds to make.</p>
-    </div>
-  </section>
-
-  <section class="contact section" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact__grid">
-      <div class="contact__head" data-reveal>
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-title" class="title">Write to us about <em>anything.</em></h2>
-        <p>Everything comes to one inbox. Pick a topic and your email opens with the subject filled in, or write to us directly.</p>
-        <a class="contact__email" href="mailto:contact@audiovolta.com"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-mail"/></svg>contact@audiovolta.com</a>
-      </div>
-      <ul class="topics" aria-label="Topics" data-reveal>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Publishing"><span class="topic__name">Publishers and rights holders</span><span class="topic__line">Turn a backlist or a new release into finished audiobooks.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Authors"><span class="topic__name">Authors</span><span class="topic__line">Hear your book performed, or bring it out as an audiobook.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Engine%20licensing"><span class="topic__name">Apps and devices</span><span class="topic__line">Build the narration engine into your own app, reader or device.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Voices"><span class="topic__name">Narrators and voice actors</span><span class="topic__line">Interested in a voice partnership? We&rsquo;d like to hear from you.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Education%20and%20accessibility"><span class="topic__name">Schools, libraries and accessibility</span><span class="topic__line">Reading support for students, patrons and readers with print disabilities.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Press"><span class="topic__name">Press and media</span><span class="topic__line">Interviews, stories, logos and pictures of the app.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Partnerships"><span class="topic__name">Creators and partners</span><span class="topic__line">Book clubs, podcasters, video creators and brands.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Investors"><span class="topic__name">Investors</span><span class="topic__line">Ask about where AudioVolta is headed.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="support"><span class="topic__name">Help with the app</span><span class="topic__line">Questions about the app, your books or your plan start on the Support page.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="topic" href="mailto:contact@audiovolta.com?subject=Hello"><span class="topic__name">Anything else</span><span class="topic__line">Book requests, ideas, feedback, or just hello.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="soon" aria-labelledby="soon-title">
-    <div class="wrap soon__inner" data-reveal>
-      <img class="soon__mark" src="assets/mark.png" alt="" width="48" height="48">
-      <h2 id="soon-title" class="statement">Coming soon to <em>the App Store.</em></h2>
-      <p>AudioVolta is made for iPhone and needs iOS 17 or later. We&rsquo;ll publish the full list of supported iPhones before launch, and the Android app is coming later.</p>
-    </div>
-  </section>
+<section class="soon" aria-labelledby="soon-title"><div class="wrap soon__inner" data-reveal><img class="soon__mark" src="assets/mark.png" alt="" width="48" height="48" loading="lazy"><h2 id="soon-title" class="statement">Coming soon to <em>the App Store.</em></h2><p>AudioVolta is made for iPhone and iPad and needs iOS 17 or later. The Android app is coming later.</p><p><a class="button button--ghost" href="./#hear">Hear a sample</a></p></div></section>
 
 </main>
-
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
-    <div class="site-footer__brand">
-      <a class="brand" href="./" aria-label="AudioVolta, home">
-        <img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32">
-        <span class="brand__name">AudioVolta</span>
-      </a>
-      <p>Every book, <em>performed.</em></p>
-    </div>
-    <nav aria-label="Footer">
-      <ul class="footer-links">
-        <li><a href="support">Support</a></li>
-        <li><a href="privacy">Privacy policy</a></li>
-        <li><a href="terms">Terms of Use</a></li>
-        <li><a href="mailto:contact@audiovolta.com">contact@audiovolta.com</a></li>
-      </ul>
+    <div class="site-footer__brand"><a class="brand" href="./" aria-label="AudioVolta, home"><img class="brand__mark" src="assets/mark.png" alt="" width="32" height="32"><span class="brand__name">AudioVolta</span></a><p>Every book, <em>performed.</em></p></div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div><h2 class="footer__title">AudioVolta</h2><ul class="footer-links"><li><a href="how-it-works">How it works</a></li><li><a href="learn">Learn</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="speed">Speed</a></li><li><a href="./#plans">Plans</a></li><li><a href="business">For business</a></li></ul></div>
+      <div><h2 class="footer__title">Guides</h2><ul class="footer-links"><li><a href="read-epub-offline-iphone">Listen to an EPUB offline</a></li><li><a href="listen-to-pdf-iphone">Listen to a PDF</a></li><li><a href="drm-free-ebooks">DRM-free ebooks</a></li><li><a href="on-device-text-to-speech">On-device vs. cloud speech</a></li><li><a href="ai-narrator-your-own-voice">A narrator from your voice</a></li><li><a href="reading-while-listening">Reading while listening</a></li><li><a href="dyslexia-fonts">Do dyslexia fonts work?</a></li><li><a href="recitation-and-retrieval-practice">Recitation and memory</a></li><li><a href="copywork">Copywork</a></li><li><a href="annotating-books">Annotating books</a></li><li><a href="reading-statistics">Reading statistics 2026</a></li></ul></div>
+      <div><h2 class="footer__title">Help</h2><ul class="footer-links"><li><a href="support">Support</a></li><li><a href="contact">Contact</a></li><li><a href="privacy">Privacy policy</a></li><li><a href="terms">Terms of Use</a></li></ul></div>
     </nav>
-    <p class="site-footer__legal">&copy; 2026 AudioVerseArchives LLC. Every voice in our films was made by AudioVolta; scenes with people were made with AI video. Fonts under the <a href="assets/fonts/OFL.txt">SIL Open Font License</a>.</p>
+    <p class="site-footer__legal">&copy; 2026 AudioVerseArchives LLC, 4601 E Douglas Ave, Suite 150, Wichita, Kansas 67218, United States. Every voice on this site and in our films was made by AudioVolta; scenes with people were made with AI video. Fonts under the <a href="assets/fonts/OFL.txt">SIL Open Font License</a>.</p>
   </div>
 </footer>
+<script type="application/json" id="clips">{"oz-melt": {"voice": "Juniper", "text": "“See what you have done!” she screamed. “In a minute I shall melt away.”", "length": 4.5, "words": [[0, 0.33], [0.33, 0.48], [0.48, 0.65], [0.65, 0.77], [0.77, 1.37], [1.37, 1.57], [1.57, 2.44], [2.44, 2.48], [2.48, 2.6], [2.6, 2.88], [2.88, 3.2], [3.2, 3.4], [3.4, 3.84], [3.84, 4.25]], "book": "The Wonderful Wizard of Oz"}, "oz-witch-laugh": {"voice": "Juniper", "text": "“I shall keep it, just the same,” said the Witch, laughing at her, “and someday I shall get the other one from you, too.”", "length": 10.36, "words": [[0, 1.55], [1.55, 1.83], [1.83, 2.16], [2.16, 2.75], [2.75, 3.04], [3.04, 3.27], [3.27, 3.96], [3.96, 4.2], [4.2, 4.32], [4.32, 5.08], [5.08, 5.44], [5.44, 5.71], [5.71, 6.4], [6.4, 6.59], [6.59, 7.32], [7.32, 7.67], [7.67, 7.88], [7.88, 8.04], [8.04, 8.23], [8.23, 8.6], [8.6, 8.92], [8.92, 9.23], [9.23, 9.55], [9.55, 10.11]], "book": "The Wonderful Wizard of Oz"}, "ti-jim": {"voice": "Rowan", "text": "“Jim,” he whispered, “take that, and stand by for trouble.”", "length": 4.19, "words": [[0, 0.72], [0.72, 0.89], [0.89, 1.73], [1.73, 1.97], [1.97, 2.32], [2.32, 2.72], [2.72, 3.08], [3.08, 3.32], [3.32, 3.44], [3.44, 3.94]], "book": "Treasure Island"}}</script>
 </body>
 </html>
