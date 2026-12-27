@@ -132,7 +132,7 @@
 
     function start() {
       var clip = CLIPS[ids[current]];
-      var src = 'media/voices/' + ids[current] + '.m4a?v=1223';
+      var src = 'media/voices/' + ids[current] + '.m4a?v=1227';
       if (!audio.src || audio.src.indexOf(src) === -1) audio.src = src;
       if (audio.ended || audio.currentTime >= clip.length - 0.05) audio.currentTime = 0;
       claim(player);
@@ -215,7 +215,7 @@
         reset(active);
         active = btn;
         claim(voicePlayer);
-        sample.src = 'media/voices/' + btn.getAttribute('data-sample') + '.m4a?v=1223';
+        sample.src = 'media/voices/' + btn.getAttribute('data-sample') + '.m4a?v=1227';
         btn.setAttribute('aria-pressed', 'true');
         btn.setAttribute('aria-busy', 'true');
         var label = btn.querySelector('.visually-hidden');
