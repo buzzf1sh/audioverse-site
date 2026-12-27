@@ -4,6 +4,7 @@
  * - Read-along cards play real narration from the app's engine (site/voices) and light each word as it is spoken.
  * - Recordings of the app play silently while on screen; films play with sound only when asked.
  * - The page of type and the three clocks respond to the visitor.
+ * - The launch sign-up adds an address to the list, and says so only once it is saved.
  * Only one thing makes sound at a time. With reduced motion, nothing moves on its own; with no script, everything is
  * still on the page and readable.
  */
@@ -362,6 +363,56 @@
     watch.addEventListener('click', function () {
       film.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       filmPlay.click();
+    });
+  }
+
+  /* The launch sign-up. The address and key below are public by design (the app carries them too): all they allow here
+     is adding an address through join_launch_list, never reading the list (supabase/launch_list.sql). */
+  var LIST = { url: 'https://ugyjtchhujrzjppyslrb.supabase.co', key: 'sb_publishable_9hmBwOcHzI0Ze0W63Nq9_A_s2hOu6BJ' };
+  var notify = document.querySelector('[data-notify]');
+  if (notify) {
+    var email = notify.querySelector('[name="email"]');
+    var send = notify.querySelector('[type="submit"]');
+    var errorEl = notify.querySelector('.notify__error');
+    var done = document.querySelector('[data-notify-done]');
+    var sendLabel = send.textContent;
+    var showError = function (message, field) {
+      errorEl.textContent = message;
+      if (field) { email.setAttribute('aria-invalid', 'true'); email.focus(); } else { email.removeAttribute('aria-invalid'); }
+    };
+    email.addEventListener('input', function () { if (errorEl.textContent) showError(''); });
+    notify.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (send.getAttribute('aria-busy') === 'true') return;
+      var address = email.value.trim();
+      if (!address) { showError('Enter your email address.', true); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(address)) { showError('That address looks incomplete. It should look like name@example.com.', true); return; }
+      showError('');
+      var device = notify.querySelector('[name="device"]:checked').value;
+      var updates = notify.querySelector('[name="updates"]').checked;
+      send.setAttribute('aria-busy', 'true');
+      send.textContent = 'Adding you…';
+      var gaveUp = new AbortController();
+      var timer = setTimeout(function () { gaveUp.abort(); }, 15000);
+      fetch(LIST.url + '/rest/v1/rpc/join_launch_list', {
+        method: 'POST',
+        headers: { apikey: LIST.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_email: address, p_device: device, p_updates: updates }),
+        signal: gaveUp.signal
+      }).then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        notify.hidden = true;
+        done.textContent = 'You’re on the list. We’ll email you '
+          + (device === 'android' ? 'when the Android app is out' : 'on January 5')
+          + (updates ? ', and whenever there’s an update.' : '.');
+        done.focus();
+      }).catch(function () {
+        showError('Your address wasn’t saved. Check your connection and try again, or write to contact@audiovolta.com.');
+      }).then(function () {
+        clearTimeout(timer);
+        send.removeAttribute('aria-busy');
+        send.textContent = sendLabel;
+      });
     });
   }
 

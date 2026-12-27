@@ -33,6 +33,7 @@
   --p-slate: #AEB5C0;
   --p-slate-deep: #919AA8;
   --p-ember: #D6C2A3;
+  --p-rose: #F2A79B;
 
   --color-page: var(--p-night);
   --color-band: var(--p-ink);
@@ -46,6 +47,7 @@
   --color-text-muted: var(--p-slate);
   --color-text-faint: var(--p-slate-deep);
   --color-accent: var(--p-ember);
+  --color-error: var(--p-rose);
   --color-action: var(--p-text);
   --color-action-hover: var(--p-white);
   --color-on-action: var(--p-night);
@@ -237,6 +239,9 @@ a.button--primary:hover { color: var(--color-on-action); }
 .hero .display { max-inline-size: 9ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-block-start: var(--space-10); }
 .hero__soon { margin-block-start: var(--space-6); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-text-muted); }
+.hero__soon { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+.hero__soon a { display: inline-flex; align-items: center; min-block-size: var(--control-h-sm); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-accent); }
+.hero__soon a:hover { color: var(--color-text); }
 
 /* The headline lights word by word, the way the read-along lights a sentence. */
 .js .display[data-light] .lw { color: var(--color-text-faint); transition: color var(--dur-slow) var(--ease-out); }
@@ -381,11 +386,36 @@ a.button--primary:hover { color: var(--color-on-action); }
 
 /* Closing: the mark, one line, the address. The page ends here on purpose. */
 .soon { padding-block: var(--space-section); }
-.soon__inner { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
+.soon__inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-6); text-align: center; }
 .soon__mark { inline-size: 3rem; block-size: 3rem; opacity: 0.9; }
 .soon .statement { max-inline-size: 16ch; }
 .soon__inner p { color: var(--color-text-dim); max-inline-size: 46ch; }
 .soon .link-arrow { justify-self: center; overflow-wrap: anywhere; }
+
+/* The launch sign-up. Without the script it can't send, so the page offers an address to write to instead. */
+.notify { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); inline-size: 100%; min-inline-size: 0; max-inline-size: 34rem; margin-block-start: var(--space-4); padding: var(--space-6); border: var(--border-hair) solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface); text-align: start; }
+html:not(.js) .notify, .notify[hidden] { display: none; }
+.notify__device { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.notify__device legend { padding: 0; margin-block-end: var(--space-2); }
+.notify__device legend, .notify__field label { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.notify__field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.notify__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
+/* 16px or more: iPhone zooms the page in when a smaller field is tapped. */
+.notify__input { flex: 1 1 14rem; min-inline-size: 0; block-size: var(--control-h); margin: 0; padding-inline: var(--space-5); border: var(--border-hair) solid var(--color-text-faint); border-radius: var(--radius-pill); background: var(--color-page); color: var(--color-text); font: inherit; transition: border-color var(--dur-fast) var(--ease-out); }
+.notify__input:hover { border-color: var(--color-text-dim); }
+.notify__input:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.notify__input[aria-invalid="true"] { border-color: var(--color-error); }
+.notify__row .button { flex: 1 1 auto; min-inline-size: 0; padding-inline: var(--space-5); }
+.notify .button[aria-busy="true"] { cursor: progress; }
+.notify__check { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-text-dim); cursor: pointer; }
+.notify__check input { inline-size: var(--icon-lg); block-size: var(--icon-lg); margin: 0; accent-color: var(--color-accent); color-scheme: dark; cursor: pointer; }
+.notify__check:hover { color: var(--color-text); }
+.notify__check input:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
+.soon__inner .notify__error { font-size: var(--text-sm); color: var(--color-error); }
+.notify__error:empty, .notify__done:empty { display: none; }
+.soon__inner .notify__note { font-size: var(--text-sm); color: var(--color-text-muted); max-inline-size: none; }
+.soon__inner .notify__done { margin-block-start: var(--space-4); font-size: var(--text-lg); color: var(--color-text); }
+.notify__done:focus { outline: none; }
 
 /* Footer */
 .site-footer { background: var(--color-band); border-block-start: var(--border-hair) solid var(--color-border); padding-block: var(--space-12); }
